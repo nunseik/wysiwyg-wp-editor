@@ -1,0 +1,29 @@
+<!-- Quick-reference table with colored section-header rows.
+     Each group starts with a bg-blue-xlight colspan row as a visual divider.
+     Columns shown here: App | Platform | Cost — adjust as needed. -->
+<div class="table text-small">
+  <table>
+    <thead>
+      <tr>
+        <th><span class="text-3 weight-bold">{{COL_1_HEADER}}</span></th>
+        <th><span class="text-3 weight-bold">{{COL_2_HEADER}}</span></th>
+        <th><span class="text-3 weight-bold">{{COL_3_HEADER}}</span></th>
+      </tr>
+    </thead>
+    <tbody>
+
+      <!-- ── Section group header — repeat this block to start each new group ── -->
+      <tr class="bg-blue-xlight">
+        <td colspan="3"><span class="text-3 weight-bold color-blue upper letter-spacing-wide">{{GROUP_LABEL}}</span></td>
+      </tr>
+      <!-- ITEM (data row):
+      <tr>
+        <td><a href="#{{ANCHOR_ID}}">{{APP_NAME}}</a></td>
+        <td>{{PLATFORMS}}</td>
+        <td>{{COST}}</td>
+      </tr>
+      -->
+
+    </tbody>
+  </table>
+</div>

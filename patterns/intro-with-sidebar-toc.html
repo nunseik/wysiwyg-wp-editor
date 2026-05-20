@@ -1,0 +1,32 @@
+<div class="row large-up-nowrap" style="gap:30px;flex-wrap:wrap;">
+
+  <!-- Narrow TOC sidebar — stays compact, wraps below intro on small screens -->
+  <div style="flex:1;min-width:180px;max-width:300px;">
+    <div class="border-all border-gray-mid bg-gray-xxlight padding-medium radius-small" style="padding-bottom:0px !important;">
+      <p class="text-2 weight-bold margin-bottom-small">📋 {{TOC_TITLE}}</p>
+      <!-- Repeat the inner div for each section; remove border-bottom from the last item -->
+      <!-- ITEM:
+      <div class="border-bottom border-gray-light padding-vert-xsmall">
+        <a class="color-charcoal hover-color-blue hover-underline text-3" href="#{{ANCHOR_ID}}">{{SECTION_LABEL}}</a>
+      </div>
+      -->
+      <!-- Last item (no border-bottom):
+      <div class="padding-vert-xsmall">
+        <a class="color-charcoal hover-color-blue hover-underline text-3" href="#{{ANCHOR_ID}}">{{SECTION_LABEL}}</a>
+      </div>
+      -->
+    </div>
+  </div>
+
+  <!-- Main intro column — lead paragraph(s) + optional callout -->
+  <div style="flex:2;min-width:280px;">
+    <p class="text-1">{{LEAD_PARAGRAPH}}</p>
+    <p>{{BODY_PARAGRAPH}}</p>
+
+    <!-- Optional tip callout — remove if not needed -->
+    <div class="quote bg-blue-xlight padding-medium radius-small">
+      <p>{{CALLOUT_EMOJI}} {{CALLOUT_TEXT}}</p>
+    </div>
+  </div>
+
+</div>

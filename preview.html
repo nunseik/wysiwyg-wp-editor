@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WP Post Preview — Class Central</title>
+
+  <!-- Class Central fonts (Source Sans Pro + icon fonts) -->
+  <link rel="stylesheet" href="https://www.classcentral.com/report/wp-content/themes/the-report/public/webpack/fonts.69f37ecfd4eeaa445fdb.css">
+
+  <!-- Class Central theme — all utility classes live here -->
+  <link rel="stylesheet" href="https://www.classcentral.com/report/wp-content/themes/the-report/public/webpack/cc-style.40a922cb9781c699bb60.css">
+
+  <!-- Font Awesome 6.5 — matches what WordPress loads in-post -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* ── Preview chrome only — not part of the WP post ── */
+    body {
+      background: #f0f0f0;
+      margin: 0;
+      padding: 40px 20px 80px;
+    }
+
+    .preview-label {
+      font-family: monospace;
+      font-size: 11px;
+      color: #888;
+      text-align: center;
+      margin-bottom: 6px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* Mirrors the real page structure:
+       .max-950 → .large-up-width-11-16 (68.75% of 950px ≈ 653px) */
+    .preview-frame {
+      max-width: 660px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 40px 32px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    .reference-divider {
+      max-width: 660px;
+      margin: 60px auto 0;
+      border-top: 3px solid #244dcb;
+      padding-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .reference-divider-label {
+      font-family: monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #244dcb;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+    }
+    .reference-divider-line {
+      flex: 1;
+      height: 1px;
+      background: #d0ecfd;
+    }
+
+    .reference-section-heading {
+      max-width: 660px;
+      margin: 40px auto 4px;
+      font-family: monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: #aaa;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+    .reference-section-heading:first-of-type {
+      margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+
+  <p class="preview-label">Class Central — WP Post Preview &nbsp;|&nbsp; paste HTML below inside <code>.wysiwyg</code></p>
+
+  <div class="preview-frame">
+    <!-- ═══════════════════════════════════════════════════
+         WordPress wraps every post body in .wysiwyg.text-1
+         Keep this div — it activates all the theme styles.
+         ═══════════════════════════════════════════════════ -->
+    <div class="wysiwyg text-1">
+
+      <!-- ▼▼▼ PASTE CONTENT HERE ▼▼▼ -->
+
+      <div class='border-all border-gray-mid bg-white radius shadow-light padding-medium'>
+        <p class='head-3 margin-bottom-small'>Test card</p>
+        <p class='margin-reset text-2 color-gray'>If this has a border, shadow, and correct font sizes, the CSS is loading correctly.</p>
+      </div>
+
+      <!-- ▲▲▲ PASTE CONTENT HERE ▲▲▲ -->
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       COMPONENT REFERENCE — scroll down to browse all patterns.
+       Each block below is a live render using the real production CSS.
+       ═══════════════════════════════════════════════════════════════ -->
+
+  <div class="reference-divider">
+    <span class="reference-divider-label">Component Reference</span>
+    <span class="reference-divider-line"></span>
+  </div>
+
+  <!-- ── 1. TABLES ── -->
+  <p class="reference-section-heading">1. Tables</p>
+  <div class="preview-frame">
+    <div class="wysiwyg text-1">
+
+      <h3>1a. Default table (no class needed)</h3>
+      <table>
+        <thead><tr>
+          <th><span class="text-2 weight-bold">Course</span></th>
+          <th><span class="text-2 weight-bold">Provider</span></th>
+          <th><span class="text-2 weight-bold">Duration</span></th>
+          <th><span class="text-2 weight-bold">Level</span></th>
+          <th><span class="text-2 weight-bold">Price</span></th>
+        </tr></thead>
+        <tbody>
+          <tr><td>Machine Learning Specialization</td><td>Coursera / DeepLearning.AI</td><td>3 months</td><td>Beginner</td><td>Free to audit</td></tr>
+          <tr><td>CS50: Introduction to Computer Science</td><td>edX / Harvard</td><td>12 weeks</td><td>Beginner</td><td>Free</td></tr>
+          <tr><td>Full Stack Open</td><td>University of Helsinki</td><td>Self-paced</td><td>Intermediate</td><td>Free</td></tr>
+        </tbody>
+      </table>
+
+      <h3>1b. Scrollable wrapper — <code>class="table"</code></h3>
+      <div class="table">
+        <table>
+          <thead><tr>
+            <th><span class="text-2 weight-bold">Course</span></th>
+            <th><span class="text-2 weight-bold">Provider</span></th>
+            <th><span class="text-2 weight-bold">Duration</span></th>
+            <th><span class="text-2 weight-bold">Level</span></th>
+            <th><span class="text-2 weight-bold">Price</span></th>
+            <th><span class="text-2 weight-bold">Rating</span></th>
+            <th><span class="text-2 weight-bold">Students</span></th>
+            <th><span class="text-2 weight-bold">Certificate</span></th>
+          </tr></thead>
+          <tbody>
+            <tr><td>Machine Learning Specialization</td><td>Coursera</td><td>3 months</td><td>Beginner</td><td>Free to audit</td><td>4.9 ★</td><td>1.2M</td><td>Yes</td></tr>
+            <tr><td>Deep Learning Specialization</td><td>Coursera</td><td>5 months</td><td>Intermediate</td><td>Free to audit</td><td>4.8 ★</td><td>900K</td><td>Yes</td></tr>
+            <tr><td>CS50: Intro to CS</td><td>edX / Harvard</td><td>12 weeks</td><td>Beginner</td><td>Free</td><td>4.9 ★</td><td>3M</td><td>Paid</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>1c. Scrollable + small text — <code>class="table text-small"</code></h3>
+      <div class="table text-small">
+        <table>
+          <thead><tr>
+            <th><span class="text-3 weight-bold">Course</span></th>
+            <th><span class="text-3 weight-bold">Provider</span></th>
+            <th><span class="text-3 weight-bold">Duration</span></th>
+            <th><span class="text-3 weight-bold">Level</span></th>
+            <th><span class="text-3 weight-bold">Price</span></th>
+          </tr></thead>
+          <tbody>
+            <tr><td>Machine Learning Specialization</td><td>Coursera</td><td>3 months</td><td>Beginner</td><td>Free to audit</td></tr>
+            <tr><td>CS50</td><td>edX / Harvard</td><td>12 weeks</td><td>Beginner</td><td>Free</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>1d. Striped rows — <code>class="table-striped"</code> on the &lt;table&gt;</h3>
+      <div class="table">
+        <table class="table-striped">
+          <thead><tr class="hidden"></tr><tr>
+            <th><span class="text-2 weight-bold">Course</span></th>
+            <th><span class="text-2 weight-bold">Provider</span></th>
+            <th><span class="text-2 weight-bold">Price</span></th>
+          </tr></thead>
+          <tbody>
+            <tr><td>Machine Learning Specialization</td><td>Coursera</td><td>Free to audit</td></tr>
+            <tr><td>CS50</td><td>edX</td><td>Free</td></tr>
+            <tr><td>Full Stack Open</td><td>U. of Helsinki</td><td>Free</td></tr>
+            <tr><td>Fast.ai Practical Deep Learning</td><td>fast.ai</td><td>Free</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── 2. QUOTES & CALLOUTS ── -->
+  <p class="reference-section-heading">2. Quotes &amp; Callouts</p>
+  <div class="preview-frame">
+    <div class="wysiwyg text-1">
+
+      <h3>2a. Blue left-border callout — <code>class="quote"</code></h3>
+      <div class="quote">
+        💡 <strong>Our pick:</strong> If you only take one course from this list, make it CS50. It's genuinely one of the best introductions to computer science ever made — free, rigorous, and endlessly rewarding.
+      </div>
+
+      <h3>2b. Auto-styled blockquote</h3>
+      <blockquote>The best investment you can make is in your own abilities. Anything you can do to develop your own abilities or business is likely to be more productive.</blockquote>
+
+      <h3>2c. Quote + background combo</h3>
+      <div class="quote bg-blue-xlight padding-medium radius-small">
+        ⚠️ <strong>Note:</strong> All prices were verified in May 2026 and are subject to change. Always check the provider's website for the latest information.
+      </div>
+
+      <h3>2d. Info box — border + background</h3>
+      <div class="border-all border-gray-mid bg-gray-xlight padding-medium radius-small">
+        🔒 <strong>Prerequisites:</strong> This course requires familiarity with Python and basic linear algebra. Complete the Math for ML course first if you're new to the topic.
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── 3. TYPOGRAPHY ── -->
+  <p class="reference-section-heading">3. Typography Scale</p>
+  <div class="preview-frame">
+    <div class="wysiwyg text-1">
+
+      <p class="head-1">head-1 — 40px bold</p>
+      <p class="head-2">head-2 — 28px bold</p>
+      <p class="head-3">head-3 — 21px bold</p>
+      <p class="text-1">text-1 — 18px. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Good for lead paragraphs.</p>
+      <p class="text-2">text-2 — 16px. Standard body text size for UI components and secondary content.</p>
+      <p class="text-3">text-3 — 14px. Smaller text, good for footnotes, fine print, or dense data tables.</p>
+      <p class="text-4">text-4 — 12px. Very small. Use for labels, tags, metadata only.</p>
+
+      <h3>3a. Weight modifiers</h3>
+      <p class="text-1 weight-semi">text-1 + weight-semi → 600 weight</p>
+      <p class="text-1 weight-bold">text-1 + weight-bold → 700 weight</p>
+      <p class="head-2 weight-light">head-2 + weight-light → 400 weight</p>
+
+      <h3>3b. Line height modifiers</h3>
+      <p class="text-1 line-tight">text-1 + line-tight (~125%). Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
+      <p class="text-1 line-wide">text-1 + line-wide (160%). Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
+      <p class="text-1 line-normal">text-1 + line-normal (142.5%). Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+
+      <h3>3c. Text transform &amp; decoration</h3>
+      <p class="upper">upper — all uppercase</p>
+      <p class="lower">LOWER — all lowercase</p>
+      <p class="italic">italic — italic text</p>
+      <p class="underline">underline — underlined text</p>
+      <p class="line-through">line-through — struck through text</p>
+      <p class="truncate" style="max-width: 300px;">truncate — This long sentence will be cut with an ellipsis after 300px</p>
+
+      <h3>3d. Letter spacing</h3>
+      <p class="letter-spacing-tight">letter-spacing-tight — slightly closer characters</p>
+      <p class="letter-spacing-wide">letter-spacing-wide — slightly spaced out</p>
+      <p class="letter-spacing-xwide upper">letter-spacing-xwide + upper — great for section labels</p>
+
+      <h3>3e. Text alignment</h3>
+      <p class="text-left">text-left — aligned left</p>
+      <p class="text-center">text-center — centered</p>
+      <p class="text-right">text-right — aligned right</p>
+
+    </div>
+  </div>
+
+  <!-- ── 4. COLORS ── -->
+  <p class="reference-section-heading">4. Text Colors &amp; Backgrounds</p>
+  <div class="preview-frame">
+    <div class="wysiwyg text-1">
+
+      <p class="color-charcoal">color-charcoal — #0a2540 (default dark navy)</p>
+      <p class="color-black">color-black — #021527 (deeper black)</p>
+      <p class="color-gray">color-gray — #6f7074 (muted gray, metadata)</p>
+      <p class="color-blue">color-blue — #244dcb (brand blue)</p>
+      <div class="bg-charcoal padding-small radius-small" style="background:#0a2540;">
+        <p class="color-white margin-reset">color-white — #ffffff (needs dark background)</p>
+      </div>
+
+      <h3>4a. Hover color utilities (on links)</h3>
+      <p><a class="color-charcoal hover-color-blue hover-underline" href="#">hover-color-blue + hover-underline</a></p>
+      <p><a class="color-gray hover-color-charcoal" href="#">hover-color-charcoal — gray text that turns dark on hover</a></p>
+      <p><a class="link-gray-underline" href="#">link-gray-underline — subtle gray underline, light blue bg on hover</a></p>
+
+      <h3>5. Backgrounds</h3>
+      <div class="bg-white border-all padding-medium radius-small margin-bottom-medium"><p class="margin-reset"><strong>bg-white</strong> — #ffffff</p></div>
+      <div class="bg-gray-xxlight padding-medium radius-small margin-bottom-medium"><p class="margin-reset"><strong>bg-gray-xxlight</strong> — #f7f7f7</p></div>
+      <div class="bg-gray-xlight padding-medium radius-small margin-bottom-medium"><p class="margin-reset"><strong>bg-gray-xlight</strong> — #f7f7fa</p></div>
+      <div class="bg-gray-light padding-medium radius-small margin-bottom-medium"><p class="margin-reset"><strong>bg-gray-light</strong> — #edeef1</p></div>
+      <div class="bg-blue-xlight padding-medium radius-small margin-bottom-medium"><p class="margin-reset"><strong>bg-blue-xlight</strong> — #eff9ff (tip/highlight boxes)</p></div>
+      <div class="bg-blue-light padding-medium radius-small margin-bottom-medium"><p class="margin-reset"><strong>bg-blue-light</strong> — #d0ecfd (stronger emphasis)</p></div>
+      <div class="bg-gradient-bluegreen padding-medium radius-small margin-bottom-medium"><p class="margin-reset"><strong>bg-gradient-bluegreen</strong> — diagonal #d5dfff → #effcff</p></div>
+
+    </div>
+  </div>
+
+  <!-- ── 6. BORDERS ── -->
+  <p class="reference-section-heading">6. Borders</p>
+  <div class="preview-frame">
+    <div class="wysiwyg text-1">
+
+      <div class="border-all padding-medium radius-small margin-bottom-medium"><p class="margin-reset"><strong>border-all</strong> — 1px all sides (#edeef1)</p></div>
+      <div class="border-all border-mid padding-medium radius-small margin-bottom-medium"><p class="margin-reset"><strong>border-all border-mid</strong> — 2px all sides</p></div>
+      <div class="border-all border-thick padding-medium radius-small margin-bottom-medium"><p class="margin-reset"><strong>border-all border-thick</strong> — 3px all sides</p></div>
+      <div class="border-all border-blue-mid border-mid padding-medium radius-small margin-bottom-medium"><p class="margin-reset"><strong>border-all border-blue-mid border-mid</strong> — 2px blue border</p></div>
+      <div class="border-all border-gray-dark padding-medium radius-small margin-bottom-medium"><p class="margin-reset"><strong>border-all border-gray-dark</strong> — dark gray border</p></div>
+      <div class="border-left border-blue-mid border-thick padding-left-medium padding-vert-small margin-bottom-medium"><p class="margin-reset"><strong>border-left border-blue-mid border-thick</strong> — thick left border only</p></div>
+      <div class="border-top border-bottom border-gray-mid padding-vert-medium margin-bottom-medium"><p class="margin-reset"><strong>border-top + border-bottom border-gray-mid</strong> — horizontal rules above and below</p></div>
+
+      <h3>6a. border-center — horizontal divider with centered text</h3>
+      <div class="border-center border-gray-mid text-center"><span class="bg-white padding-horz-small color-gray text-3" style="position:relative;z-index:2;">— More courses below —</span></div>
+
+    </div>
+  </div>
+
+  <!-- ── 7–8. RADIUS & SPACING ── -->
+  <p class="reference-section-heading">7. Border Radius &amp; 8. Spacing Scale</p>
+  <div class="preview-frame">
+    <div class="wysiwyg text-1">
+
+      <h3>7. Border Radius</h3>
+      <div class="row" style="gap:15px;flex-wrap:wrap;">
+        <div class="border-all padding-medium bg-gray-xlight" style="width:120px;text-align:center;"><p class="text-3 margin-reset">no radius</p></div>
+        <div class="border-all padding-medium bg-gray-xlight radius-small" style="width:120px;text-align:center;"><p class="text-3 margin-reset">radius-small (5px)</p></div>
+        <div class="border-all padding-medium bg-gray-xlight radius" style="width:120px;text-align:center;"><p class="text-3 margin-reset">radius (10px)</p></div>
+        <div class="border-all padding-medium bg-blue-xlight radius-top" style="width:120px;text-align:center;"><p class="text-3 margin-reset">radius-top only</p></div>
+        <div class="border-all padding-medium bg-blue-xlight radius-bottom" style="width:120px;text-align:center;"><p class="text-3 margin-reset">radius-bottom only</p></div>
+      </div>
+
+      <h3>8. Spacing Scale</h3>
+      <p>Scale: <code>xxsmall</code> (5px) → <code>xsmall</code> (10px) → <code>small</code> (15px) → <code>medium</code> (20px) → <code>large</code> (30px) → <code>xlarge</code> (40px) → <code>xxlarge</code> (50px)</p>
+      <div class="bg-blue-xlight border-all border-blue-light padding-xxsmall margin-bottom-xsmall radius-small">padding-xxsmall (5px)</div>
+      <div class="bg-blue-xlight border-all border-blue-light padding-xsmall margin-bottom-xsmall radius-small">padding-xsmall (10px)</div>
+      <div class="bg-blue-xlight border-all border-blue-light padding-small margin-bottom-xsmall radius-small">padding-small (15px)</div>
+      <div class="bg-blue-xlight border-all border-blue-light padding-medium margin-bottom-xsmall radius-small">padding-medium (20px)</div>
+      <div class="bg-blue-xlight border-all border-blue-light padding-large margin-bottom-xsmall radius-small">padding-large (30px)</div>
+      <div class="bg-blue-xlight border-all border-blue-light padding-xlarge margin-bottom-xsmall radius-small">padding-xlarge (40px)</div>
+      <div class="bg-blue-xlight border-all border-blue-light padding-xxlarge radius-small">padding-xxlarge (50px)</div>
+
+    </div>
+  </div>
+
+  <!-- ── 9. LAYOUT ── -->
+  <p class="reference-section-heading">9. Layout: Columns &amp; Rows</p>
+  <div class="preview-frame">
+    <div class="wysiwyg text-1">
+
+      <h3>9a. Two equal columns — <code>row medium-up-nowrap</code> + <code>fill-space</code></h3>
+      <div class="row medium-up-nowrap" style="gap:20px;">
+        <div class="fill-space small-down-width-100 bg-gray-xlight border-all padding-medium radius-small">
+          <p class="text-3 color-gray margin-bottom-xsmall upper letter-spacing-wide">Left Column</p>
+          <p class="margin-reset">Content for the left side.</p>
+        </div>
+        <div class="fill-space small-down-width-100 bg-gray-xlight border-all padding-medium radius-small">
+          <p class="text-3 color-gray margin-bottom-xsmall upper letter-spacing-wide">Right Column</p>
+          <p class="margin-reset">Content for the right side.</p>
+        </div>
+      </div>
+
+      <h3>9b. Three equal columns — <code>row large-up-nowrap</code> + <code>fill-space</code></h3>
+      <div class="row large-up-nowrap" style="gap:20px;">
+        <div class="fill-space small-down-width-100 bg-blue-xlight border-all border-blue-light padding-medium radius-small">
+          <p class="text-3 weight-bold margin-bottom-xsmall">🎓 Beginner</p>
+          <p class="text-3 margin-reset">CS50, Python for Everybody, Google IT Support</p>
+        </div>
+        <div class="fill-space small-down-width-100 bg-blue-xlight border-all border-blue-light padding-medium radius-small">
+          <p class="text-3 weight-bold margin-bottom-xsmall">⚙️ Intermediate</p>
+          <p class="text-3 margin-reset">Machine Learning Specialization, Full Stack Open</p>
+        </div>
+        <div class="fill-space small-down-width-100 bg-blue-xlight border-all border-blue-light padding-medium radius-small">
+          <p class="text-3 weight-bold margin-bottom-xsmall">🚀 Advanced</p>
+          <p class="text-3 margin-reset">Deep Learning Specialization, Fast.ai Part 2</p>
+        </div>
+      </div>
+
+      <h3>9c. Sidebar layout — flex: 2 / flex: 1</h3>
+      <div class="row medium-up-nowrap" style="gap:20px;">
+        <div class="small-down-width-100 bg-gray-xlight border-all padding-medium radius-small" style="flex:2;">
+          <p class="text-3 color-gray margin-bottom-xsmall upper letter-spacing-wide">Main Content (2/3)</p>
+          <p class="margin-reset">Main body of a comparison, explanation, or feature list.</p>
+        </div>
+        <div class="small-down-width-100 bg-blue-xlight border-all border-blue-light padding-medium radius-small" style="flex:1;">
+          <p class="text-3 color-gray margin-bottom-xsmall upper letter-spacing-wide">Sidebar (1/3)</p>
+          <p class="margin-reset">Quick facts, stats, or a key highlight box.</p>
+        </div>
+      </div>
+
+      <h3>9d. Vertical alignment — <code>vert-align-middle</code></h3>
+      <div class="row vert-align-middle medium-up-nowrap" style="gap:20px;min-height:80px;background:#f7f7fa;border:1px solid #edeef1;border-radius:5px;padding:10px;">
+        <div class="bg-blue-xlight border-all border-blue-light padding-small radius-small">vert-align-middle on parent</div>
+        <div class="bg-blue-xlight border-all border-blue-light padding-xlarge radius-small">Tall item</div>
+        <div class="bg-blue-xlight border-all border-blue-light padding-small radius-small">Aligned to middle</div>
+      </div>
+
+      <h3>9e. <code>fill-space</code> — expands to fill remaining row width</h3>
+      <div class="row medium-up-nowrap" style="gap:10px;border:1px solid #edeef1;border-radius:5px;padding:10px;">
+        <div class="bg-gray-light padding-small radius-small">Fixed</div>
+        <div class="bg-blue-xlight padding-small radius-small fill-space">fill-space — takes all remaining width</div>
+        <div class="bg-gray-light padding-small radius-small">Fixed</div>
+      </div>
+
+      <h3>9f. <code>width-centered</code> — centers a block element</h3>
+      <div class="width-centered bg-blue-xlight border-all border-blue-light padding-medium radius-small" style="max-width:400px;">
+        <p class="text-center margin-reset">width-centered + max-width centers this block.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── 10. SHADOW & EFFECTS ── -->
+  <p class="reference-section-heading">10. Shadow &amp; Visual Effects</p>
+  <div class="preview-frame">
+    <div class="wysiwyg text-1">
+
+      <div class="shadow-light bg-white padding-medium radius-small margin-bottom-medium">
+        <p class="margin-reset"><strong>shadow-light</strong> — subtle box-shadow (0 0 10px rgba(0,0,0,0.05))</p>
+      </div>
+      <div class="shadow-light bg-white padding-medium radius border-all border-gray-light margin-bottom-medium">
+        <p class="margin-reset"><strong>shadow-light + border-all + radius</strong> — fully rounded card with soft shadow</p>
+      </div>
+
+      <h3>10a. Opacity utilities</h3>
+      <div class="row" style="gap:15px;">
+        <div class="bg-blue-light padding-medium radius-small" style="width:130px;text-align:center;"><p class="text-3 margin-reset">normal (100%)</p></div>
+        <div class="bg-blue-light padding-medium radius-small transparent-low" style="width:130px;text-align:center;"><p class="text-3 margin-reset">transparent-low (80%)</p></div>
+        <div class="bg-blue-light padding-medium radius-small transparent-mid" style="width:130px;text-align:center;"><p class="text-3 margin-reset">transparent-mid (50%)</p></div>
+        <div class="bg-blue-light padding-medium radius-small transparent-high" style="width:130px;text-align:center;"><p class="text-3 margin-reset">transparent-high (30%)</p></div>
+      </div>
+
+      <h3>10b. <code>scale-on-hover</code></h3>
+      <div class="scale-on-hover bg-blue-xlight border-all border-blue-light padding-medium radius-small" style="display:inline-block;">Hover over me — scales to 1.2×</div>
+
+    </div>
+  </div>
+
+  <!-- ── 11. BUTTONS ── -->
+  <p class="reference-section-heading">11. Buttons</p>
+  <div class="preview-frame">
+    <div class="wysiwyg text-1">
+
+      <h3>11a. Button colors</h3>
+      <p>
+        <a class="btn-blue" style="background-image:none;" href="#">btn-blue (solid)</a>&nbsp;
+        <a class="btn-blue-outline" style="background-image:none;" href="#">btn-blue-outline</a>&nbsp;
+        <a class="btn-white" style="background-image:none;" href="#">btn-white</a>
+      </p>
+
+      <h3>11b. Button sizes</h3>
+      <p>
+        <a class="btn-blue btn-large" style="background-image:none;" href="#">btn-large (18px)</a>&nbsp;
+        <a class="btn-blue" style="background-image:none;" href="#">default size (16px)</a>
+      </p>
+
+      <h3>11c. Modifiers</h3>
+      <p>
+        <a class="btn-blue btn-borderless" style="background-image:none;" href="#">btn-borderless — no border</a>&nbsp;
+        <a class="btn-blue disabled" style="background-image:none;" href="#">btn-blue disabled</a>
+      </p>
+
+      <h3>11d. In-article CTA block</h3>
+      <div class="text-center padding-vert-large">
+        <a class="btn-blue btn-large" href="#">Enroll for Free</a>&nbsp;
+        <a class="btn-blue-outline btn-large" href="#">View All Courses</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── 12. LISTS ── -->
+  <p class="reference-section-heading">12. List Styles</p>
+  <div class="preview-frame">
+    <div class="wysiwyg text-1">
+
+      <h3>12a. Default list</h3>
+      <ul>
+        <li>Machine Learning Specialization — Coursera</li>
+        <li>CS50 — Harvard / edX</li>
+        <li>Full Stack Open — University of Helsinki</li>
+      </ul>
+
+      <h3>12b. <code>list-no-style</code> — removes bullets</h3>
+      <ul class="list-no-style">
+        <li>Machine Learning Specialization</li>
+        <li>CS50: Introduction to Computer Science</li>
+        <li>Full Stack Open</li>
+      </ul>
+
+      <h3>12c. <code>list-inline</code> — horizontal list</h3>
+      <ul class="list-inline list-no-style">
+        <li class="padding-right-small">🐍 Python</li>
+        <li class="padding-right-small">🗄️ SQL</li>
+        <li class="padding-right-small">📊 R</li>
+        <li class="padding-right-small">☁️ AWS</li>
+        <li>📦 Docker</li>
+      </ul>
+
+      <h3>12d. <code>list-striped</code> — alternating row backgrounds</h3>
+      <ul class="list-striped list-no-style" style="padding:0;">
+        <li class="padding-small">Machine Learning Specialization — Coursera — Free to audit</li>
+        <li class="padding-small">CS50: Intro to Computer Science — Harvard / edX — Free</li>
+        <li class="padding-small">Full Stack Open — University of Helsinki — Free</li>
+        <li class="padding-small">Deep Learning Specialization — Coursera — Free to audit</li>
+        <li class="padding-small">Google IT Support Certificate — Coursera / Google — Free to audit</li>
+      </ul>
+
+    </div>
+  </div>
+
+  <!-- ── 13. VIDEO EMBEDS ── -->
+  <p class="reference-section-heading">13. Video Embeds</p>
+  <div class="preview-frame">
+    <div class="wysiwyg text-1">
+
+      <h3>13a. <code>fluid-width-video-wrapper</code></h3>
+      <div class="fluid-width-video-wrapper">
+        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" width="560" height="315" frameborder="0" allowfullscreen></iframe>
+      </div>
+
+      <h3>13b. <code>ratio ratio-9-16</code> — responsive 16:9 (recommended)</h3>
+      <div class="fluid-width-video-wrapper">
+        <div class="ratio ratio-9-16"><iframe class="ratio-content" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allowfullscreen></iframe></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── 14–15. ANCHORS & MAX-WIDTH ── -->
+  <p class="reference-section-heading">14. Anchors &amp; 15. Max-Width Containers</p>
+  <div class="preview-frame">
+    <div class="wysiwyg text-1">
+
+      <h3>14. Anchor jump links — <code>class="anchor"</code></h3>
+      <p>The <code>anchor</code> class creates an invisible offset target for in-page links (offsets 100px so heading isn't hidden by sticky nav).</p>
+      <div id="jump-target-demo" class="anchor"></div>
+      <h4>This heading has an anchor div above it</h4>
+      <p>Try it: <a href="#jump-target-demo">Jump to this section</a></p>
+
+      <h3>15. Max-Width Containers</h3>
+      <div class="max-450 width-centered bg-blue-xlight border-all border-blue-light padding-medium radius-small margin-bottom-medium text-center"><p class="text-3 margin-reset"><strong>max-450</strong> — 450px max</p></div>
+      <div class="max-650 width-centered bg-blue-xlight border-all border-blue-light padding-medium radius-small margin-bottom-medium text-center"><p class="text-3 margin-reset"><strong>max-650</strong> — 650px max</p></div>
+      <div class="max-850 width-centered bg-blue-xlight border-all border-blue-light padding-medium radius-small margin-bottom-medium text-center"><p class="text-3 margin-reset"><strong>max-850</strong> — 850px max</p></div>
+      <div class="max-950 bg-blue-xlight border-all border-blue-light padding-medium radius-small margin-bottom-medium text-center"><p class="text-3 margin-reset"><strong>max-950</strong> — 950px max</p></div>
+
+    </div>
+  </div>
+
+  <!-- ── 18. PRACTICAL COMBINED EXAMPLES ── -->
+  <p class="reference-section-heading">18. Practical Combined Examples</p>
+  <div class="preview-frame">
+    <div class="wysiwyg text-1">
+
+      <h3>18a. "Our Top Pick" feature card</h3>
+      <div class="bg-gradient-bluegreen border-all border-blue-light padding-large radius shadow-light">
+        <p class="text-3 color-blue upper letter-spacing-xwide weight-bold margin-bottom-xsmall">⭐ Editor's Top Pick</p>
+        <p class="head-3 margin-bottom-small">Machine Learning Specialization — DeepLearning.AI</p>
+        <p class="margin-bottom-medium">The best structured path into ML available online today.</p>
+        <div class="row" style="gap:10px;">
+          <div class="bg-white border-all border-blue-light padding-small radius-small text-center" style="flex:1;"><p class="text-4 color-gray upper margin-bottom-xxsmall">Platform</p><p class="text-3 weight-bold margin-reset">Coursera</p></div>
+          <div class="bg-white border-all border-blue-light padding-small radius-small text-center" style="flex:1;"><p class="text-4 color-gray upper margin-bottom-xxsmall">Duration</p><p class="text-3 weight-bold margin-reset">3 months</p></div>
+          <div class="bg-white border-all border-blue-light padding-small radius-small text-center" style="flex:1;"><p class="text-4 color-gray upper margin-bottom-xxsmall">Price</p><p class="text-3 weight-bold margin-reset">Free to audit</p></div>
+          <div class="bg-white border-all border-blue-light padding-small radius-small text-center" style="flex:1;"><p class="text-4 color-gray upper margin-bottom-xxsmall">Rating</p><p class="text-3 weight-bold margin-reset">4.9 ★</p></div>
+        </div>
+      </div>
+
+      <h3>18b. Pros &amp; Cons block</h3>
+      <div class="row medium-up-nowrap" style="gap:20px;">
+        <div class="fill-space small-down-width-100 border-left border-blue-mid border-thick bg-blue-xlight padding-medium radius-small">
+          <p class="text-2 weight-bold color-blue margin-bottom-small">✅ Pros</p>
+          <ul><li>Completely free to audit</li><li>World-class instructors</li><li>Hands-on coding labs included</li></ul>
+        </div>
+        <div class="fill-space small-down-width-100 border-left border-gray-dark border-thick bg-gray-xlight padding-medium radius-small">
+          <p class="text-2 weight-bold margin-bottom-small">❌ Cons</p>
+          <ul><li>Certificate requires paid subscription</li><li>Some forums are slow to respond</li></ul>
+        </div>
+      </div>
+
+      <h3>18c. "Who is this for?" info box</h3>
+      <div class="border-all border-gray-mid bg-gray-xxlight padding-medium radius">
+        <p class="text-2 weight-bold margin-bottom-small">🎯 Who is this course for?</p>
+        <div class="row large-up-nowrap" style="gap:15px;">
+          <div class="fill-space small-down-width-100"><p class="text-3 weight-semi margin-bottom-xxsmall">✔ Great for</p><p class="text-3 color-gray margin-reset">Career changers, data analysts, students with basic Python knowledge.</p></div>
+          <div class="fill-space small-down-width-100"><p class="text-3 weight-semi margin-bottom-xxsmall">⚡ Prerequisites</p><p class="text-3 color-gray margin-reset">Basic Python, high school math. No prior ML experience needed.</p></div>
+          <div class="fill-space small-down-width-100"><p class="text-3 weight-semi margin-bottom-xxsmall">⏱ Time commitment</p><p class="text-3 color-gray margin-reset">~10 hours/week for 3 months.</p></div>
+        </div>
+      </div>
+
+      <h3>18d. Tip + warning stacked callouts</h3>
+      <div class="quote bg-blue-xlight padding-medium radius-small margin-bottom-small">
+        <p class="margin-reset">💡 <strong>Pro tip:</strong> Enable subtitles and reduce playback speed to 0.75× when first watching lecture videos.</p>
+      </div>
+      <div class="border-left border-gray-dark border-thick bg-gray-xlight padding-medium radius-small">
+        <p class="margin-reset">⚠️ <strong>Heads up:</strong> The free audit track does <em>not</em> include graded assignments.</p>
+      </div>
+
+      <h3>18e. Compact stat row</h3>
+      <div class="border-all border-gray-mid bg-white padding-medium radius shadow-light">
+        <p class="text-3 color-gray upper letter-spacing-wide margin-bottom-small">Course at a glance</p>
+        <div class="row" style="gap:0;border:1px solid #edeef1;border-radius:5px;overflow:hidden;">
+          <div class="padding-small border-right" style="flex:1;text-align:center;"><p class="text-4 color-gray upper margin-bottom-xxsmall">Platform</p><p class="text-2 weight-bold margin-reset">Coursera</p></div>
+          <div class="padding-small border-right" style="flex:1;text-align:center;"><p class="text-4 color-gray upper margin-bottom-xxsmall">Level</p><p class="text-2 weight-bold margin-reset">Beginner</p></div>
+          <div class="padding-small border-right" style="flex:1;text-align:center;"><p class="text-4 color-gray upper margin-bottom-xxsmall">Duration</p><p class="text-2 weight-bold margin-reset">3 months</p></div>
+          <div class="padding-small border-right" style="flex:1;text-align:center;"><p class="text-4 color-gray upper margin-bottom-xxsmall">Price</p><p class="text-2 weight-bold margin-reset">Free / Paid</p></div>
+          <div class="padding-small" style="flex:1;text-align:center;"><p class="text-4 color-gray upper margin-bottom-xxsmall">Rating</p><p class="text-2 weight-bold margin-reset">4.9 ★</p></div>
+        </div>
+      </div>
+
+      <h3>18f. Full comparison table (scrollable + striped + small text)</h3>
+      <div class="table text-small">
+        <table class="table-striped">
+          <thead><tr class="hidden"></tr><tr>
+            <th><span class="text-3 weight-bold">Course</span></th>
+            <th><span class="text-3 weight-bold">Provider</span></th>
+            <th><span class="text-3 weight-bold">Level</span></th>
+            <th><span class="text-3 weight-bold">Duration</span></th>
+            <th><span class="text-3 weight-bold">Price</span></th>
+            <th><span class="text-3 weight-bold">Certificate</span></th>
+            <th><span class="text-3 weight-bold">Labs</span></th>
+            <th><span class="text-3 weight-bold">Rating</span></th>
+          </tr></thead>
+          <tbody>
+            <tr><td>Machine Learning Specialization</td><td>Coursera</td><td>Beginner</td><td>3 months</td><td>Free to audit</td><td>Paid</td><td>Yes</td><td>4.9 ★</td></tr>
+            <tr><td>CS50: Introduction to Computer Science</td><td>edX / Harvard</td><td>Beginner</td><td>12 weeks</td><td>Free</td><td>Paid</td><td>Yes</td><td>4.9 ★</td></tr>
+            <tr><td>Deep Learning Specialization</td><td>Coursera</td><td>Intermediate</td><td>5 months</td><td>Free to audit</td><td>Paid</td><td>Yes</td><td>4.8 ★</td></tr>
+            <tr><td>Full Stack Open</td><td>U. of Helsinki</td><td>Intermediate</td><td>Self-paced</td><td>Free</td><td>Free</td><td>Yes</td><td>4.8 ★</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>18g. Course card with CTA buttons</h3>
+      <div class="border-all border-gray-mid bg-white padding-large radius shadow-light">
+        <div class="row" style="gap:20px;">
+          <div class="fill-space">
+            <p class="text-4 color-blue upper letter-spacing-wide weight-bold margin-bottom-xxsmall">Best Courses Guides</p>
+            <p class="head-3 margin-bottom-xsmall">CS50: Introduction to Computer Science</p>
+            <p class="text-2 color-gray margin-bottom-medium">Harvard's legendary intro CS course. No prior experience needed.</p>
+            <div class="row" style="gap:10px;">
+              <a class="btn-blue" style="background-image:none;" href="#">Enroll Free</a>
+              <a class="btn-blue-outline" style="background-image:none;" href="#">Read Our Review</a>
+              <a class="btn-white" style="background-image:none;" href="#">Save for Later</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3>18h. Skill tags — horizontal chips</h3>
+      <div class="border-all border-gray-mid bg-white padding-medium radius-small">
+        <p class="text-3 color-gray upper letter-spacing-wide margin-bottom-small">Skills you'll learn</p>
+        <div class="row">
+          <span class="inline-block bg-blue-xlight border-all border-blue-light padding-vert-xxsmall padding-horz-small radius margin-right-xsmall margin-bottom-xsmall text-3 weight-semi line-tight">Python</span>
+          <span class="inline-block bg-blue-xlight border-all border-blue-light padding-vert-xxsmall padding-horz-small radius margin-right-xsmall margin-bottom-xsmall text-3 weight-semi line-tight">Machine Learning</span>
+          <span class="inline-block bg-blue-xlight border-all border-blue-light padding-vert-xxsmall padding-horz-small radius margin-right-xsmall margin-bottom-xsmall text-3 weight-semi line-tight">NumPy</span>
+          <span class="inline-block bg-blue-xlight border-all border-blue-light padding-vert-xxsmall padding-horz-small radius margin-right-xsmall margin-bottom-xsmall text-3 weight-semi line-tight">TensorFlow</span>
+          <span class="inline-block bg-blue-xlight border-all border-blue-light padding-vert-xxsmall padding-horz-small radius margin-right-xsmall margin-bottom-xsmall text-3 weight-semi line-tight">Neural Networks</span>
+        </div>
+      </div>
+
+      <h3>18i. Ranked list using list-striped</h3>
+      <p class="text-3 color-gray upper letter-spacing-wide margin-bottom-small">Top 5 Free Machine Learning Courses</p>
+      <ol class="list-striped list-no-style" style="padding:0;margin:0;">
+        <li class="padding-small"><div class="row vert-align-middle" style="gap:15px;"><div class="text-center" style="width:30px;flex-shrink:0;"><p class="head-3 color-blue margin-reset">1</p></div><div class="fill-space"><p class="text-2 weight-bold margin-reset">Machine Learning Specialization</p><p class="text-3 color-gray margin-reset">Coursera / DeepLearning.AI · 3 months · Free to audit</p></div><div><a class="btn-blue-outline" style="background-image:none;" href="#">View</a></div></div></li>
+        <li class="padding-small"><div class="row vert-align-middle" style="gap:15px;"><div class="text-center" style="width:30px;flex-shrink:0;"><p class="head-3 color-blue margin-reset">2</p></div><div class="fill-space"><p class="text-2 weight-bold margin-reset">CS50: Introduction to Computer Science</p><p class="text-3 color-gray margin-reset">edX / Harvard · 12 weeks · Free</p></div><div><a class="btn-blue-outline" style="background-image:none;" href="#">View</a></div></div></li>
+        <li class="padding-small"><div class="row vert-align-middle" style="gap:15px;"><div class="text-center" style="width:30px;flex-shrink:0;"><p class="head-3 color-blue margin-reset">3</p></div><div class="fill-space"><p class="text-2 weight-bold margin-reset">Deep Learning Specialization</p><p class="text-3 color-gray margin-reset">Coursera / DeepLearning.AI · 5 months · Free to audit</p></div><div><a class="btn-blue-outline" style="background-image:none;" href="#">View</a></div></div></li>
+      </ol>
+
+      <h3>18j. In-article video with caption</h3>
+      <div class="max-850 width-centered">
+        <div class="fluid-width-video-wrapper">
+          <div class="ratio ratio-9-16"><iframe class="ratio-content" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allowfullscreen></iframe></div>
+        </div>
+        <p class="text-3 color-gray text-left margin-top-xsmall">Andrew Ng introduces the Machine Learning Specialization (3 min overview)</p>
+      </div>
+
+      <h3>18k. Section divider with border-center</h3>
+      <div class="padding-vert-large">
+        <div class="border-center border-gray-mid text-center"><span class="bg-white padding-horz-medium color-gray text-3 upper letter-spacing-xwide" style="position:relative;z-index:2;">More Courses</span></div>
+      </div>
+
+      <h3>18l. Anchor-linked table of contents</h3>
+      <div class="border-all border-gray-mid bg-gray-xxlight padding-medium radius-small">
+        <p class="text-2 weight-bold margin-bottom-small">📋 In this guide</p>
+        <ol class="list-no-style" style="margin:0;padding:0;">
+          <li class="border-bottom border-gray-light padding-vert-xsmall"><a class="color-charcoal hover-color-blue hover-underline text-2" href="#">1. Best Beginner Courses</a></li>
+          <li class="border-bottom border-gray-light padding-vert-xsmall"><a class="color-charcoal hover-color-blue hover-underline text-2" href="#">2. Best Intermediate Courses</a></li>
+          <li class="border-bottom border-gray-light padding-vert-xsmall"><a class="color-charcoal hover-color-blue hover-underline text-2" href="#">3. Best Advanced Courses</a></li>
+          <li class="border-bottom border-gray-light padding-vert-xsmall"><a class="color-charcoal hover-color-blue hover-underline text-2" href="#">4. Best Free Options</a></li>
+          <li class="padding-vert-xsmall"><a class="color-charcoal hover-color-blue hover-underline text-2" href="#">5. Our Methodology</a></li>
+        </ol>
+      </div>
+
+      <h3>18m. Full course entry — everything combined</h3>
+      <div class="border-all border-gray-mid bg-white radius shadow-light" style="overflow:hidden;">
+        <div class="bg-gradient-bluegreen padding-medium">
+          <div class="row vert-align-middle" style="gap:15px;">
+            <div class="fill-space">
+              <p class="text-4 upper letter-spacing-xwide color-blue weight-bold margin-bottom-xxsmall">Machine Learning</p>
+              <p class="head-3 margin-reset">Machine Learning Specialization</p>
+            </div>
+            <div class="bg-white border-all border-blue-light padding-xsmall radius-small text-center" style="min-width:70px;">
+              <p class="text-4 color-gray upper margin-bottom-xxsmall">Rating</p>
+              <p class="text-2 weight-bold color-blue margin-reset">4.9 ★</p>
+            </div>
+          </div>
+        </div>
+        <div class="padding-medium">
+          <div class="row" style="gap:0;border:1px solid #edeef1;border-radius:5px;overflow:hidden;margin-bottom:20px;">
+            <div class="padding-small border-right text-center" style="flex:1;"><p class="text-4 color-gray upper margin-bottom-xxsmall">Provider</p><p class="text-3 weight-bold margin-reset">Coursera</p></div>
+            <div class="padding-small border-right text-center" style="flex:1;"><p class="text-4 color-gray upper margin-bottom-xxsmall">Level</p><p class="text-3 weight-bold margin-reset">Beginner</p></div>
+            <div class="padding-small border-right text-center" style="flex:1;"><p class="text-4 color-gray upper margin-bottom-xxsmall">Duration</p><p class="text-3 weight-bold margin-reset">3 months</p></div>
+            <div class="padding-small text-center" style="flex:1;"><p class="text-4 color-gray upper margin-bottom-xxsmall">Price</p><p class="text-3 weight-bold margin-reset">Free to audit</p></div>
+          </div>
+          <p class="margin-bottom-medium">The best structured path into ML available today. Andrew Ng's course covers supervised learning, unsupervised learning, and best practices used by Silicon Valley AI teams.</p>
+          <div class="quote bg-blue-xlight padding-medium radius-small margin-bottom-medium">
+            <p class="margin-reset">💡 <strong>Our take:</strong> The most accessible introduction to ML that doesn't sacrifice rigor.</p>
+          </div>
+          <p class="text-3 color-gray upper letter-spacing-wide margin-bottom-xsmall">Skills covered</p>
+          <ul class="list-inline list-no-style margin-bottom-medium" style="padding:0;">
+            <li class="inline-block bg-blue-xlight border-all border-blue-light padding-xsmall radius-small margin-right-xsmall margin-bottom-xsmall"><span class="text-3 weight-semi">Python</span></li>
+            <li class="inline-block bg-blue-xlight border-all border-blue-light padding-xsmall radius-small margin-right-xsmall margin-bottom-xsmall"><span class="text-3 weight-semi">Supervised Learning</span></li>
+            <li class="inline-block bg-blue-xlight border-all border-blue-light padding-xsmall radius-small margin-right-xsmall margin-bottom-xsmall"><span class="text-3 weight-semi">Neural Networks</span></li>
+            <li class="inline-block bg-blue-xlight border-all border-blue-light padding-xsmall radius-small margin-right-xsmall margin-bottom-xsmall"><span class="text-3 weight-semi">TensorFlow</span></li>
+          </ul>
+          <div class="row margin-bottom-medium" style="gap:15px;">
+            <div class="width-1-2 border-left border-blue-mid border-thick bg-blue-xlight padding-small radius-small">
+              <p class="text-3 weight-bold color-blue margin-bottom-xsmall">✅ Pros</p>
+              <ul class="list-no-style" style="margin:0;padding:0;"><li class="text-3 padding-bottom-xxsmall">Free to audit all content</li><li class="text-3 padding-bottom-xxsmall">World-class instruction</li><li class="text-3">Hands-on Python labs</li></ul>
+            </div>
+            <div class="width-1-2 border-left border-gray-dark border-thick bg-gray-xlight padding-small radius-small">
+              <p class="text-3 weight-bold margin-bottom-xsmall">❌ Cons</p>
+              <ul class="list-no-style" style="margin:0;padding:0;"><li class="text-3 padding-bottom-xxsmall">Certificate requires subscription</li><li class="text-3 padding-bottom-xxsmall">Forums can be slow</li><li class="text-3">No live support</li></ul>
+            </div>
+          </div>
+          <div class="row" style="gap:10px;">
+            <a class="btn-blue btn-large" style="background-image:none;" href="#">Enroll Free on Coursera</a>
+            <a class="btn-blue-outline" style="background-image:none;" href="#">Read Full Review</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

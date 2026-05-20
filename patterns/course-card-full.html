@@ -1,0 +1,78 @@
+<div class="border-all border-gray-mid bg-white radius shadow-light" style="overflow:hidden;">
+
+  <!-- Header band -->
+  <div class="bg-gradient-bluegreen padding-medium">
+    <div class="row vert-align-middle" style="gap:15px;">
+      <div class="fill-space">
+        <p class="text-4 upper letter-spacing-xwide color-blue weight-bold margin-bottom-xxsmall">{{CATEGORY_LABEL}}</p>
+        <p class="head-3 margin-reset">{{TITLE}}</p>
+      </div>
+      <div class="bg-white border-all border-blue-light padding-xsmall radius-small text-center" style="min-width:70px;">
+        <p class="text-4 color-gray upper margin-bottom-xxsmall">Rating</p>
+        <p class="text-2 weight-bold color-blue margin-reset">{{RATING}}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div class="padding-medium">
+
+    <!-- Meta strip -->
+    <div class="row" style="gap:0;border:1px solid #edeef1;border-radius:5px;overflow:hidden;margin-bottom:20px;">
+      <div class="padding-small border-right text-center" style="flex:1;">
+        <p class="text-4 color-gray upper margin-bottom-xxsmall">Provider</p>
+        <p class="text-3 weight-bold margin-reset">{{PROVIDER}}</p>
+      </div>
+      <div class="padding-small border-right text-center" style="flex:1;">
+        <p class="text-4 color-gray upper margin-bottom-xxsmall">Level</p>
+        <p class="text-3 weight-bold margin-reset">{{LEVEL}}</p>
+      </div>
+      <div class="padding-small border-right text-center" style="flex:1;">
+        <p class="text-4 color-gray upper margin-bottom-xxsmall">Duration</p>
+        <p class="text-3 weight-bold margin-reset">{{DURATION}}</p>
+      </div>
+      <div class="padding-small text-center" style="flex:1;">
+        <p class="text-4 color-gray upper margin-bottom-xxsmall">Price</p>
+        <p class="text-3 weight-bold margin-reset">{{PRICE}}</p>
+      </div>
+    </div>
+
+    <!-- Description -->
+    <p class="margin-bottom-medium">{{DESCRIPTION}}</p>
+
+    <!-- Our take callout -->
+    <div class="quote bg-blue-xlight padding-medium radius-small margin-bottom-medium">
+      <p class="margin-reset">💡 <strong>Our take:</strong> {{OUR_TAKE}}</p>
+    </div>
+
+    <!-- Skill tags -->
+    <!-- Repeat the <li> block below for each skill -->
+    <p class="text-3 color-gray upper letter-spacing-wide margin-bottom-xsmall">Skills covered</p>
+    <ul class="list-inline list-no-style margin-bottom-medium" style="padding:0;">
+      <!-- ITEM: <li class="inline-block bg-blue-xlight border-all border-blue-light padding-xsmall radius-small margin-right-xsmall margin-bottom-xsmall"><span class="text-3 weight-semi">{{SKILL}}</span></li> -->
+    </ul>
+
+    <!-- Pros / Cons -->
+    <div class="row margin-bottom-medium" style="gap:15px;">
+      <div class="width-1-2 border-left border-blue-mid border-thick bg-blue-xlight padding-small radius-small">
+        <p class="text-3 weight-bold color-blue margin-bottom-xsmall">✅ Pros</p>
+        <ul class="list-no-style" style="margin:0;padding:0;">
+          <!-- ITEM: <li class="text-3 padding-bottom-xxsmall">{{PRO}}</li> -->
+        </ul>
+      </div>
+      <div class="width-1-2 border-left border-gray-dark border-thick bg-gray-xlight padding-small radius-small">
+        <p class="text-3 weight-bold margin-bottom-xsmall">❌ Cons</p>
+        <ul class="list-no-style" style="margin:0;padding:0;">
+          <!-- ITEM: <li class="text-3 padding-bottom-xxsmall">{{CON}}</li> -->
+        </ul>
+      </div>
+    </div>
+
+    <!-- CTAs -->
+    <div class="row" style="gap:10px;">
+      <a class="btn-blue btn-large" style="background-image:none;" href="{{CTA_PRIMARY_URL}}">{{CTA_PRIMARY_LABEL}}</a>
+      <a class="btn-blue-outline" style="background-image:none;" href="{{CTA_SECONDARY_URL}}">{{CTA_SECONDARY_LABEL}}</a>
+    </div>
+
+  </div>
+</div>
