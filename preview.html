@@ -42,28 +42,32 @@
       letter-spacing: 0.08em;
       white-space: nowrap;
     }
-    .loader-bar input[type="file"] {
+    #open-btn, #load-btn {
       font-family: monospace;
       font-size: 12px;
-      color: #fff;
-      background: #2a3f66;
-      border: 1px solid #3a5080;
-      border-radius: 4px;
-      padding: 4px 8px;
-      cursor: pointer;
-      flex: 1;
-      max-width: 360px;
-    }
-    .loader-bar input[type="file"]::file-selector-button {
       background: #244dcb;
       color: #fff;
       border: none;
-      border-radius: 3px;
-      padding: 3px 10px;
-      font-size: 11px;
+      border-radius: 4px;
+      padding: 5px 14px;
       cursor: pointer;
-      margin-right: 8px;
+      white-space: nowrap;
     }
+    #open-btn:hover, #load-btn:hover { background: #1a3aaa; }
+    #file-input { display: none; }
+    #path-input {
+      font-family: monospace;
+      font-size: 12px;
+      background: #0e1e38;
+      color: #c8daf5;
+      border: 1px solid #2a4070;
+      border-radius: 4px;
+      padding: 5px 10px;
+      width: 280px;
+      outline: none;
+    }
+    #path-input::placeholder { color: #4a6080; }
+    #path-input:focus { border-color: #244dcb; }
     .loader-filename {
       font-family: monospace;
       font-size: 11px;
@@ -73,11 +77,29 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .loader-hint {
+    .watch-indicator {
+      display: flex;
+      align-items: center;
+      gap: 6px;
       font-family: monospace;
       font-size: 10px;
       color: #4a6080;
       white-space: nowrap;
+    }
+    .watch-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4a6080;
+      flex-shrink: 0;
+    }
+    .watch-dot.active {
+      background: #5cd4a0;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
     }
 
     .preview-top-pad {
@@ -149,10 +171,18 @@
 
   <!-- ── Article loader toolbar ── -->
   <div class="loader-bar">
-    <label for="article-file">Article</label>
-    <input type="file" id="article-file" accept=".html,.htm,*" />
-    <span class="loader-filename" id="loader-filename">No file loaded — pick an inbox file above, or paste HTML in the frame below</span>
-    <span class="loader-hint">or paste HTML directly</span>
+    <label>Article</label>
+    <!-- localhost mode: fetch-based polling -->
+    <input type="text" id="path-input" placeholder="inbox/article.html" style="display:none" />
+    <button id="load-btn" style="display:none">Watch</button>
+    <!-- file:// fallback: one-shot file input -->
+    <button id="open-btn">Open file…</button>
+    <input type="file" id="file-input" accept=".html,.htm,*" />
+    <span class="loader-filename" id="loader-filename">No file loaded</span>
+    <span class="watch-indicator">
+      <span class="watch-dot" id="watch-dot"></span>
+      <span id="watch-status">—</span>
+    </span>
   </div>
 
   <div class="preview-top-pad"></div>
@@ -178,16 +208,119 @@
   </div>
 
   <script>
-    document.getElementById('article-file').addEventListener('change', function(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(ev) {
-        document.getElementById('article-content').innerHTML = ev.target.result;
-        document.getElementById('loader-filename').textContent = file.name;
-      };
-      reader.readAsText(file);
-    });
+    // Mirrors WordPress's wpautop: wraps bare text blocks in <p> tags.
+    function wpautop(pee) {
+      if (!pee.trim()) return '';
+      pee = pee.replace(/\r\n|\r/g, '\n');
+
+      const blocks = 'table|thead|tfoot|caption|colgroup|tbody|tr|td|th'
+        + '|div|dl|dd|dt|ul|ol|li|pre|form|blockquote|address'
+        + '|p|h[1-6]|hr|fieldset|section|article|aside|header|footer|nav'
+        + '|figure|figcaption|details|summary|style|script';
+
+      pee = pee.replace(new RegExp(`(<(?:${blocks})(?: [^>]*)?>)`, 'gi'), '\n\n$1');
+      pee = pee.replace(new RegExp(`(</(?:${blocks})>)`, 'gi'), '$1\n\n');
+      pee = pee.replace(/\n{3,}/g, '\n\n');
+
+      const blockRe = new RegExp(`^</?(?:${blocks})`, 'i');
+      pee = pee.split(/\n\n/).map(chunk => {
+        chunk = chunk.trim();
+        if (!chunk) return '';
+        if (blockRe.test(chunk)) return chunk;
+        return '<p>' + chunk.replace(/\n/g, '<br>\n') + '</p>';
+      }).join('\n');
+
+      return pee;
+    }
+
+    const isLocalhost = location.protocol === 'http:' || location.protocol === 'https:';
+    let watchPath = null;
+    let lastContent = null;
+    let watchInterval = null;
+
+    function setWatching(label) {
+      document.getElementById('loader-filename').textContent = label;
+      document.getElementById('watch-dot').classList.add('active');
+      document.getElementById('watch-status').textContent = 'watching';
+    }
+
+    function render(html) {
+      document.getElementById('article-content').innerHTML = wpautop(html);
+      document.getElementById('watch-status').textContent = 'updated ' + new Date().toLocaleTimeString();
+    }
+
+    // ── localhost mode: fetch polling ──────────────────────────────────
+    async function fetchAndRender() {
+      if (!watchPath) return;
+      try {
+        const resp = await fetch(watchPath + '?t=' + Date.now());
+        if (!resp.ok) {
+          document.getElementById('watch-status').textContent = 'error ' + resp.status;
+          return;
+        }
+        const html = await resp.text();
+        if (html === lastContent) return;
+        lastContent = html;
+        render(html);
+      } catch (e) {
+        // network blip — skip tick
+      }
+    }
+
+    function startFetchWatch(path) {
+      watchPath = path;
+      lastContent = null;
+      clearInterval(watchInterval);
+      setWatching(path);
+      fetchAndRender();
+      watchInterval = setInterval(fetchAndRender, 800);
+    }
+
+    // ── file:// mode: one-shot file input ─────────────────────────────
+    async function loadFileObject(file) {
+      const html = await file.text();
+      lastContent = html;
+      render(html);
+      setWatching(file.name + ' (reopen to refresh)');
+    }
+
+    // ── Init ──────────────────────────────────────────────────────────
+    if (isLocalhost) {
+      document.getElementById('path-input').style.display = '';
+      document.getElementById('load-btn').style.display = '';
+      document.getElementById('open-btn').style.display = 'none';
+
+      // Auto-load from ?file= param
+      const fileParam = new URLSearchParams(location.search).get('file');
+      if (fileParam) {
+        document.getElementById('path-input').value = fileParam;
+        startFetchWatch(fileParam);
+      }
+
+      document.getElementById('load-btn').addEventListener('click', () => {
+        const path = document.getElementById('path-input').value.trim();
+        if (!path) return;
+        // Update URL so refreshing re-loads the same file
+        history.replaceState(null, '', '?file=' + encodeURIComponent(path));
+        startFetchWatch(path);
+      });
+
+      document.getElementById('path-input').addEventListener('keydown', e => {
+        if (e.key === 'Enter') document.getElementById('load-btn').click();
+      });
+
+    } else {
+      // file:// — keep file input, one-shot only
+      document.getElementById('open-btn').addEventListener('click', () => {
+        document.getElementById('file-input').click();
+      });
+
+      document.getElementById('file-input').addEventListener('change', function () {
+        const file = this.files[0];
+        if (!file) return;
+        loadFileObject(file);
+      });
+    }
   </script>
 
   <!-- ═══════════════════════════════════════════════════════════════
