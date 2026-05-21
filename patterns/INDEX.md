@@ -31,6 +31,11 @@ Lighter card: white box with border/shadow, category label, title, description, 
 **Use when:** listing several courses without full detail — mid-article callouts, "also consider" sections.
 **Slots:** CATEGORY_LABEL, TITLE, DESCRIPTION, CTA_PRIMARY_LABEL, CTA_PRIMARY_URL, CTA_SECONDARY_LABEL, CTA_SECONDARY_URL, CTA_TERTIARY_LABEL, CTA_TERTIARY_URL
 
+### `our-top-picks.html`
+Light-blue box with "OUR TOP PICKS" header and 3 picks — each has a category label, semi-bold course title, and a "Jump to review ↗" anchor link. Requires Google Material Symbols in the page head.
+**Use when:** surfacing the top 3 course picks at the top of a BCG or roundup, alongside the intro or TOC.
+**Slots:** CATEGORY_LABEL_1–3, COURSE_TITLE_1–3, ANCHOR_ID_1–3
+
 ### `top-pick.html`
 Gradient-background feature card with badge, title, description, and a 4-stat strip.
 **Use when:** highlighting the single best option at the top or bottom of a list.
