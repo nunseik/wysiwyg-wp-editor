@@ -37,9 +37,14 @@ Gradient-background feature card with badge, title, description, and a 4-stat st
 **Slots:** BADGE_LABEL, TITLE, DESCRIPTION, STAT_1–4 (LABEL + VALUE each)
 
 ### `stat-row.html`
-Compact horizontal strip of metadata cells (platform, level, duration, price, rating).
-**Use when:** a brief course mention needs key facts at a glance without a full card.
-**Slots:** SECTION_TITLE, STAT_1–5 (LABEL + VALUE each)
+Clean horizontal strip of metadata cells (rating, duration, cost, level, platform). Single `border-all border-gray-light` container, `padding-medium` cells, no outer wrapper or inline border styles.
+**Use when:** course metadata at a glance inside a course entry. Supports 2–5 cells.
+**Slots:** STAT_1–3 (LABEL + VALUE each); add or remove cells as needed (all but last need `border-right border-gray-light`)
+
+### `take-this-if.html`
+Blue left-border callout with a small-caps "TAKE THIS IF" label and arrow-prefixed conditions.
+**Use when:** helping readers self-qualify at the top of each course entry in a BCG. Replace bullet lists — use `→` prefixed `<p>` items.
+**Slots:** CONDITION_1, CONDITION_2 (add more as needed; all but last use `margin-bottom-xsmall`, last uses `margin-reset`)
 
 ---
 
@@ -59,6 +64,16 @@ Scrollable table with colored `bg-blue-xlight` group-header rows (`colspan` span
 Numbered `list-striped` with rank number, title, subtitle, and a View button per item.
 **Use when:** "Top N" lists where rank order matters and each item needs a CTA.
 **Slots:** Repeated ITEM blocks — each has RANK, TITLE, SUBTITLE, CTA_URL
+
+### `stat-cells.html`
+Bordered cell grid with large `head-2` figures, a label above, and a sub-label below each value. Source attribution line below the grid.
+**Use when:** displaying industry statistics, survey data, or any "big number" facts (e.g. tool adoption rates, salary ranges). Distinct from `stat-row` — use this for editorial data points, not course metadata.
+**Slots:** STAT_1–3 (LABEL + VALUE + SUBLABEL each), SOURCE_URL, SOURCE_LABEL; add or remove cells as needed
+
+### `gradient-callout.html`
+`bg-gradient-bluegreen` two-column callout: large figure/label on the left, descriptive text on the right, source attribution below.
+**Use when:** surfacing a single key data point (salary range, completion rate, adoption figure) that deserves visual prominence.
+**Slots:** LABEL, FIGURE, DESCRIPTION, SOURCE_URL, SOURCE_LABEL
 
 ---
 
@@ -87,6 +102,11 @@ Auto-styled `<blockquote>`. For external quotes or pull quotes.
 ---
 
 ## Structured Info Blocks
+
+### `numbered-steps.html`
+Three-column row with large blue step numbers (01/02/03), bold title, and description per step. No boxes — typography-driven.
+**Use when:** presenting a methodology, evaluation criteria, or "how it works" process of 2–4 steps. Reads as a process, not a feature list — good alternative to card grids when the section above already uses cards.
+**Slots:** STEP_1–3 (TITLE + CONTENT each); extend by adding more divs with incrementing numbers
 
 ### `pros-cons.html`
 Two-column block: blue left-border pros column + gray left-border cons column.
@@ -123,8 +143,8 @@ Two equal-width columns, stacks on mobile (`row medium-up-nowrap` + `fill-space`
 **Slots:** LEFT_TITLE, LEFT_CONTENT, RIGHT_TITLE, RIGHT_CONTENT
 
 ### `columns-three.html`
-Three equal-width columns, stacks on mobile (`row large-up-nowrap` + `fill-space`).
-**Use when:** beginner/intermediate/advanced tiers, three-way comparisons.
+Three equal-width columns with `flex-wrap:wrap` and `min-width:150px` — 3 across on desktop, stacks on narrow screens. No `fill-space` or breakpoint classes needed.
+**Use when:** beginner/intermediate/advanced tiers, three-way comparisons, role or feature grids.
 **Slots:** COL_1/2/3 (ICON, TITLE, CONTENT each)
 
 ### `sidebar-layout.html`
