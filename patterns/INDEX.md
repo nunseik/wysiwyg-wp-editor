@@ -89,6 +89,11 @@ Blue left-border quote box (`quote bg-blue-xlight`). For tips, recommendations, 
 **Use when:** surfacing a key insight, pro tip, or editorial opinion inline in the article.
 **Slots:** EMOJI, LABEL, CONTENT
 
+### `callout-warm.html`
+Warm cream background box (`#FAF5EE`) with an optional bold label and free-form content. No left border — visually distinct from the blue/gray callouts.
+**Use when:** a soft highlight that doesn't carry urgency or warning — introductory framing, context notes, pull quotes without editorial weight.
+**Slots:** LABEL (optional — remove the `<p>` line if not needed), CONTENT
+
 ### `callout-warning.html`
 Gray left-border box (`border-left border-gray-dark bg-gray-xlight`). For caveats, warnings, heads-ups.
 **Use when:** flagging a limitation, caveat, or pricing gotcha the reader shouldn't miss.
