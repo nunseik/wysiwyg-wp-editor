@@ -1,0 +1,20 @@
+{
+  "prefix": "bcg-mandarin",
+  "outputDir": "output",
+  "captureDefaults": {
+    "viewport": { "width": 1280, "height": 820 },
+    "waitMs": 1500
+  },
+  "jobs": [
+    {
+      "slug": "peking",
+      "url": "https://www.classcentral.com/course/chinese-for-beginners-2408",
+      "alt": "Chinese for Beginners by Peking University"
+    },
+    {
+      "slug": "udemy",
+      "file": "raw/udemy-still.png",
+      "alt": "Learn Chinese: From Zero to Chinese Hero"
+    }
+  ]
+}

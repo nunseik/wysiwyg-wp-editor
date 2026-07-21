@@ -1,0 +1,17 @@
+{
+  "prefix": "bcg-greek",
+  "outputDir": "output",
+  "captureDefaults": { "viewport": { "width": 1280, "height": 820 }, "waitMs": 2500 },
+  "jobs": [
+    { "slug": "beginner-udemy", "url": "https://www.udemy.com/course/complete-greek-course/", "alt": "Best Beginner Modern Greek Course (Udemy)" },
+    { "slug": "language-transfer", "url": "https://www.languagetransfer.org/greek", "alt": "Best Free Audio Greek Course (Language Transfer)" },
+    { "slug": "lina", "url": "https://www.youtube.com/playlist?list=PLBgGxdXLvplJOIJxq8iHojxfRsz40wLVq", "alt": "Best Free Structured Modern Greek Course (Learn Greek with Lina)" },
+    { "slug": "greek-lessons-online", "url": "https://www.youtube.com/playlist?list=PLZtyw-q9JVeZvJRQEE8uOX9lWR4Cnm1EB", "alt": "Best Fast-Track Modern Greek Course (Greek Lessons Online)" },
+    { "slug": "pronunciation-udemy", "url": "https://www.udemy.com/course/greek-language-part-1/", "alt": "Best Modern Greek Course for Pronunciation (Udemy)" },
+    { "slug": "beyond-basics-udemy", "url": "https://www.udemy.com/course/learn-modern-greek-beginner-to-advanced/", "alt": "Best Modern Greek Course for Going Beyond the Basics (Udemy)" },
+    { "slug": "rosetta-stone", "url": "https://www.rosettastone.com/learn-greek", "alt": "Best App-Based Immersion Greek Course (Rosetta Stone)" },
+    { "slug": "open-university", "url": "https://www.open.edu/openlearn/history-the-arts/getting-started-on-ancient-greek/content-section-overview", "alt": "Best Free Intro to Ancient Greek (The Open University)" },
+    { "slug": "harvard-muellner", "url": "https://www.youtube.com/playlist?list=PLq5ea-jR9u2puDaLoRL-nBkpwrkURbLjT", "alt": "Best Comprehensive Ancient Greek Course (Harvard University)" },
+    { "slug": "great-courses", "url": "https://www.thegreatcoursesplus.com/greek-101-learning-an-ancient-language", "alt": "Best Paid Ancient Greek Course (The Great Courses)" }
+  ]
+}

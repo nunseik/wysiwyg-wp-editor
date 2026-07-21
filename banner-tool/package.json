@@ -1,0 +1,16 @@
+{
+  "name": "bcg-banner-tool",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Capture course screenshots and composite them into the Class Central BCG banner template (1024x512).",
+  "bin": {
+    "banner": "src/build.js"
+  },
+  "scripts": {
+    "build": "node src/build.js"
+  },
+  "dependencies": {
+    "playwright-core": "^1.49.0"
+  }
+}
