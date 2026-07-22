@@ -1,0 +1,17 @@
+{
+  "name": "bcg-banner-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Compose Class Central BCG title/hero banners (1024x512) from a palette + illustration library, preview live, and export PNGs for WordPress.",
+  "bin": {
+    "banner-studio": "src/cli.js"
+  },
+  "scripts": {
+    "render": "node src/cli.js",
+    "studio": "node src/server.js"
+  },
+  "dependencies": {
+    "playwright-core": "^1.49.0"
+  }
+}

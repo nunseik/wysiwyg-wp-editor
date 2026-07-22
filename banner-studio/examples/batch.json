@@ -1,0 +1,12 @@
+{
+  "prefix": "bcg",
+  "outputDir": "../output",
+  "scale": 2,
+  "banners": [
+    { "title": "Astronomy", "theme": "space-navy", "illustration": "astronomy" },
+    { "title": "Physics", "theme": "paper-red", "illustration": "physics" },
+    { "title": "Sociology", "theme": "soft-coral-blue", "illustration": "sociology" },
+    { "title": "Machine Learning", "theme": "midnight-dots", "illustration": "data-science" },
+    { "title": "Creative Writing", "theme": "sunrise-orange", "illustration": "literature" }
+  ]
+}

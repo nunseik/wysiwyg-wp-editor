@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="currentColor">
+  <!-- back row (tone-1 / primary) -->
+  <g>
+    <circle cx="52" cy="86" r="20"/>
+    <path d="M22 156a30 30 0 0 1 60 0Z"/>
+    <circle cx="148" cy="86" r="20"/>
+    <path d="M118 156a30 30 0 0 1 60 0Z"/>
+  </g>
+  <!-- front centre figure (tone-2 / accent) -->
+  <g class="tone-2">
+    <circle cx="100" cy="70" r="26"/>
+    <path d="M60 168a40 40 0 0 1 80 0Z"/>
+  </g>
+</svg>
