@@ -16,6 +16,8 @@ export const palette = {
   orange: { 50: "#FFF8EC", 100: "#FFEDD0", 200: "#FFE3B6", 300: "#FFC871", 500: "#FF9F06", accent: "#FFB72F" },
   teal: { 50: "#E5FFF7", 100: "#CCFEF0", 200: "#A4F7DF", 400: "#39D1A6", 500: "#2BAA85", accent: "#68E5C6" },
   red: { 50: "#FFEDED", 100: "#FFD3D3", 200: "#FF9C9C", 400: "#E06565", 500: "#C93B3B", accent: "#FF6A6A" },
+  // Periwinkle set (from the BCG 2025 Q3 reference banners).
+  periwinkle: { bg: "#D8DEFF", mid: "#7187FF", ink: "#101435" },
   // Dark title inks seen across the references (Physics charcoal, Sociology brown).
   ink: { charcoal: "#2B2B2B", brown: "#2B1A17" },
   // A warm paper tone for textured backgrounds (Physics reference).
@@ -119,6 +121,16 @@ export const themes = {
     titleColor: "#FFFFFF",
     wordmark: "light",
     illustrationTint: ["#FFFFFF"],
+    decoration: null,
+  },
+  // BCG 2025 Q3 reference look (reference.svg)
+  "periwinkle": {
+    label: "Periwinkle",
+    background: { type: "blob", colors: [palette.periwinkle.bg], color: palette.periwinkle.mid },
+    tag: { bg: palette.periwinkle.mid, fg: palette.periwinkle.ink },
+    titleColor: palette.periwinkle.ink,
+    wordmark: "dark",
+    illustrationTint: [palette.periwinkle.ink],
     decoration: null,
   },
 };

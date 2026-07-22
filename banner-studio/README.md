@@ -88,6 +88,7 @@ illustration tint + decoration. Defined in `src/tokens.js`.
 | `sunrise-orange` | warm radial gradient, orange duotone art |
 | `mint-teal` | mint gradient, teal duotone art |
 | `blueprint` | deep-blue grid, orange tag, white art |
+| `periwinkle` | lavender bg + periwinkle blob & tag, dark-ink title/art (BCG 2025 Q3 reference) |
 
 You can also pass an **inline theme object** as `"theme"`, or override any single
 field (`background`, `tag`, `titleColor`, `decoration`, `illustrationTint`, `wordmark`).
