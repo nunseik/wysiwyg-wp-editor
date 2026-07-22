@@ -1,0 +1,10 @@
+{
+  "title": "Digital Marketing",
+  "illustration": "digital-marketing",
+  "tag": { "text": "BEST COURSES", "bg": "#4E52B8", "fg": "#FFFFFF" },
+  "titleColor": "#FFFFFF",
+  "wordmark": "light",
+  "background": { "type": "clouds", "colors": ["#0A1A31", "#1B3157"] },
+  "decoration": { "type": "confetti" },
+  "illustrationTint": ["#FFFFFF"]
+}

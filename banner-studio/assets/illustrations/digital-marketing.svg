@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Marketing funnel hero art: mixed inputs drop into a funnel and convert to a
+       single customer. Multi-colour by design, so fills are explicit (not tinted). -->
+
+  <!-- falling inputs above the funnel mouth -->
+  <path d="M70 16 79 33 61 33 Z" fill="#6FE7C8"/>
+  <circle cx="99" cy="12" r="8" fill="#B9D4FF"/>
+  <circle cx="121" cy="30" r="6" fill="#EAF2FF"/>
+  <rect x="131" y="14" width="14" height="14" rx="2.5" fill="#FBE3B4" transform="rotate(18 138 21)"/>
+  <rect x="149" y="35" width="11" height="11" rx="2" fill="#F6C36B" transform="rotate(-14 154 40)"/>
+  <circle cx="57" cy="41" r="4.5" fill="#7FA8F5"/>
+  <circle cx="151" cy="11" r="4" fill="#6FE7C8"/>
+  <circle cx="110" cy="45" r="2.6" fill="#B9D4FF"/>
+  <circle cx="86" cy="7" r="2.2" fill="#EAF2FF"/>
+
+  <!-- funnel: darker back rim, bright body, darker right facet -->
+  <ellipse cx="100" cy="53" rx="63" ry="12" fill="#21409E"/>
+  <path d="M37 53 163 53 111 125 111 157 89 157 89 125 Z" fill="#3A62DB"/>
+  <path d="M100 53 163 53 111 125 111 157 100 157 Z" fill="#2E52C4"/>
+
+  <!-- converted customer -->
+  <circle cx="100" cy="176" r="8.5" fill="#F5A623"/>
+  <path d="M82 200 a18 15 0 0 1 36 0 Z" fill="#F5A623"/>
+</svg>

@@ -86,6 +86,37 @@ export function buildDecoration(dec) {
       return layer(inner);
     }
 
+    case "confetti": {
+      // Multi-colour mini shapes (triangles, squares, dots) + faint sparkles
+      // scattered across the right two-thirds — ambient "marketing" motion.
+      const colors = dec.colors || ["#6FE7C8", "#FFB72F", "#7FA8F5", "#B9D4FF", "#FBE3B4", "#FFFFFF"];
+      const c = (i) => colors[i % colors.length];
+      // [x, y, kind, size, rot, opacity, colorIndex]
+      // Kept right of / below the title box (x>~610 unless y>420) so the
+      // headline stays clean.
+      const items = [
+        [980, 120, "tri", 12, 20, 0.6, 3], [1000, 250, "sq", 9, -14, 0.55, 1],
+        [960, 300, "tri", 8, -10, 0.5, 0], [1010, 180, "sq", 7, 15, 0.45, 4],
+        [900, 430, "dot", 5, 0, 0.55, 3], [1005, 360, "dot", 3.5, 0, 0.5, 0],
+        [640, 140, "dot", 3.5, 0, 0.5, 5], [970, 470, "dot", 3, 0, 0.45, 2],
+        [612, 440, "dot", 4, 0, 0.5, 2], [700, 476, "sq", 8, 24, 0.45, 3],
+      ];
+      const sparks = [
+        [1000, 190, 10, 0.6], [880, 470, 11, 0.65], [744, 452, 9, 0.55],
+        [636, 336, 10, 0.6], [960, 140, 8, 0.5],
+      ];
+      const shape = (x, y, kind, s, rot, o, ci) => {
+        const fill = c(ci), t = `transform="rotate(${rot} ${x} ${y})"`;
+        if (kind === "tri") return `<path d="M${x} ${y - s} ${x + s} ${y + s} ${x - s} ${y + s} Z" fill="${fill}" opacity="${o}" ${t}/>`;
+        if (kind === "sq") return `<rect x="${x - s / 2}" y="${y - s / 2}" width="${s}" height="${s}" rx="2" fill="${fill}" opacity="${o}" ${t}/>`;
+        return `<circle cx="${x}" cy="${y}" r="${s}" fill="${fill}" opacity="${o}"/>`;
+      };
+      const inner =
+        items.map((a) => shape(...a)).join("") +
+        sparks.map(([x, y, s, o]) => sparkle(x, y, s, dec.spark || "#FFFFFF", o)).join("");
+      return layer(inner);
+    }
+
     case "brackets": {
       // Corner framing brackets around the illustration box.
       const x0 = dec.x0 ?? 590, y0 = dec.y0 ?? 96, x1 = dec.x1 ?? 986, y1 = dec.y1 ?? 416;
@@ -111,5 +142,6 @@ export const DECORATION_TYPES = [
   "dots",
   "accent-shapes",
   "accent-blob",
+  "confetti",
   "brackets",
 ];

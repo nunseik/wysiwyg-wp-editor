@@ -15,6 +15,18 @@ const H = 512;
 const DENSITY = { low: 46, med: 34, high: 24 };
 const tile = (d) => DENSITY[d] || DENSITY.med;
 
+/** Lighten (amt>0, toward white) or darken (amt<0, toward black) a hex colour. */
+function shade(hex, amt) {
+  let h = String(hex).replace("#", "").trim();
+  if (h.length === 3) h = h.split("").map((c) => c + c).join("");
+  const n = parseInt(h, 16);
+  const t = amt < 0 ? 0 : 255;
+  const p = Math.abs(amt);
+  const mix = (c) => Math.round(c + (t - c) * p);
+  const r = mix((n >> 16) & 255), g = mix((n >> 8) & 255), b = mix(n & 255);
+  return "#" + [r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("");
+}
+
 function layer(inner, attrs = "") {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" ${attrs}>${inner}</svg>`;
 }
@@ -98,6 +110,52 @@ export function buildBackground(bg = {}) {
       return { css: c0, svg: layer(inner) };
     }
 
+    case "clouds": {
+      // Big, bold cumulus banks over a navy radial glow (Digital Marketing
+      // reference). Two distinct layers — a darker BACK layer and a lighter
+      // FRONT layer — so overlaps read as depth. Each cloud is a union of
+      // overlapping circles drawn as ONE group, so group-opacity flattens the
+      // overlaps (no muddy alpha build-up). Edges are only lightly feathered,
+      // not heavily blurred, so the clouds stay crisp. Fills are lighter *navy*
+      // (same hue as the base), never a blue-white tint.
+      // Colours: `colors[0]` is the dark sky at the corners; the front cloud
+      // colour is the one thing you usually recolour (studio's 2nd picker →
+      // `bg.cloud`). The back layer and the base glow derive from those two so
+      // the depth + gradient stay coherent at any hue — override explicitly
+      // (`cloudFar`, `glow`) only when you want to.
+      const edge = c0;                                    // dark base at the corners
+      const front = bg.cloud || bg.color || "#233C64";    // main (front) cloud colour
+      const back = bg.cloudFar || shade(front, -0.4);     // darker back layer
+      const glow = bg.glow || colors[1] || shade(edge, 0.16); // lighter navy behind the subject
+      const at = bg.at || "64% 38%";
+
+      // Each cloud = list of [cx, cy, r] circles whose union reads as one puff.
+      const frontClouds = bg.frontClouds || [
+        // big bank behind the funnel top / falling shapes
+        [[565, 215, 82], [665, 165, 98], [770, 150, 104], [872, 168, 95], [955, 208, 80]],
+        // cloud entering from the right edge
+        [[1016, 150, 96], [1040, 272, 90]],
+        // large bottom bank the funnel sits on (tall bump is center-right)
+        [[180, 505, 135], [360, 486, 140], [540, 430, 162], [706, 470, 140], [884, 452, 150], [1012, 496, 122]],
+      ];
+      const backClouds = bg.backClouds || [
+        [[712, 150, 140], [900, 202, 138]],
+        [[440, 512, 182], [760, 512, 178], [1008, 448, 150]],
+      ];
+
+      const cloud = (list) => list.map(([cx, cy, r]) => `<circle cx="${cx}" cy="${cy}" r="${r}"/>`).join("");
+      const group = (clouds, fill, op) =>
+        clouds.map((c) => `<g fill="${fill}" opacity="${op}">${cloud(c)}</g>`).join("");
+
+      const inner = `<defs>
+          <filter id="bg-cloud-back" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${bg.blurFar ?? 4}"/></filter>
+          <filter id="bg-cloud-front" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${bg.blur ?? 2}"/></filter>
+        </defs>
+        <g filter="url(#bg-cloud-back)">${group(backClouds, back, bg.farOpacity ?? 0.7)}</g>
+        <g filter="url(#bg-cloud-front)">${group(frontClouds, front, bg.nearOpacity ?? 0.85)}</g>`;
+      return { css: `radial-gradient(130% 125% at ${at}, ${glow}, ${edge})`, svg: layer(inner) };
+    }
+
     case "paper": {
       // Paper grain via feTurbulence, desaturated and laid over the base at low
       // opacity so it reads as a subtle texture (Physics reference).
@@ -125,5 +183,6 @@ export const BACKGROUND_TYPES = [
   "stripes",
   "grid",
   "blob",
+  "clouds",
   "paper",
 ];
