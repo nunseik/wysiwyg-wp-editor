@@ -156,6 +156,26 @@ export function buildBackground(bg = {}) {
       return { css: `radial-gradient(130% 125% at ${at}, ${glow}, ${edge})`, svg: layer(inner) };
     }
 
+    case "organic": {
+      // Soft, modern "SaaS" light background: a near-white base with large,
+      // gently-blurred organic tint shapes sweeping the right + bottom (Nutrition
+      // reference). Two layers — a wide low wave and a blob behind the subject.
+      // `colors[0]` = base, `colors[1]`/`color` = tint; the wave is a lighter
+      // shade of the tint. All shapes are recolourable via those two colours.
+      const base = c0;
+      const tint = colors[1] || bg.color || "#E7F0D8";
+      const tint2 = bg.tint2 || shade(tint, 0.45);
+      const blur = bg.blur ?? 6;
+      const wave = bg.wave ||
+        "M-40 320 C 200 264 430 372 690 328 C 862 299 980 348 1064 312 L1064 560 L-40 560 Z";
+      const shapes = `
+        <g fill="${tint2}" opacity="${bg.op2 ?? 0.8}"><path d="${wave}"/></g>
+        <g fill="${tint}" opacity="${bg.op1 ?? 0.9}"><ellipse cx="${bg.cx ?? 824}" cy="${bg.cy ?? 300}" rx="${bg.rx ?? 336}" ry="${bg.ry ?? 292}"/></g>`;
+      const inner = `<defs><filter id="bg-organic" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${blur}"/></filter></defs>
+        <g filter="url(#bg-organic)">${shapes}</g>`;
+      return { css: base, svg: layer(inner) };
+    }
+
     case "paper": {
       // Paper grain via feTurbulence, desaturated and laid over the base at low
       // opacity so it reads as a subtle texture (Physics reference).
@@ -184,5 +204,6 @@ export const BACKGROUND_TYPES = [
   "grid",
   "blob",
   "clouds",
+  "organic",
   "paper",
 ];

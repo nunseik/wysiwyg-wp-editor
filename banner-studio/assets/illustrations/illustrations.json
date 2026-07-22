@@ -45,6 +45,15 @@
     "health": "health.svg",
     "medicine": "health.svg",
     "nursing": "health.svg",
+    "nutrition": "nutrition.svg",
+    "diet": "nutrition.svg",
+    "food": "nutrition.svg",
+    "cooking": "nutrition.svg",
+    "culinary": "nutrition.svg",
+    "meal-plan": "meal-plan.svg",
+    "meal-planning": "meal-plan.svg",
+    "diet-plan": "meal-plan.svg",
+    "wellness": "meal-plan.svg",
     "education": "education.svg",
     "teaching": "education.svg"
   }

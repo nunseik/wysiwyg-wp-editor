@@ -117,6 +117,24 @@ export function buildDecoration(dec) {
       return layer(inner);
     }
 
+    case "markers": {
+      // Tidy accent marks around the subject: a dot grid, plus-signs, and ring
+      // outlines (Nutrition reference). Single colour; positions overridable.
+      const sw = dec.width ?? 3;
+      const gx = dec.gridX ?? 556, gy = dec.gridY ?? 104, gap = dec.gap ?? 22, r = dec.dot ?? 3.4;
+      let grid = "";
+      for (let i = 0; i < (dec.rows ?? 3); i++)
+        for (let j = 0; j < (dec.cols ?? 3); j++)
+          grid += `<circle cx="${gx + j * gap}" cy="${gy + i * gap}" r="${r}" fill="${color}"/>`;
+      const plus = (dec.plus || [[792, 96, 9], [986, 118, 8], [946, 250, 7], [890, 430, 8]])
+        .map(([x, y, s]) => `<path d="M${x - s} ${y}H${x + s}M${x} ${y - s}V${y + s}" stroke="${color}" stroke-width="${sw}" stroke-linecap="round"/>`)
+        .join("");
+      const rings = (dec.rings || [[770, 250, 9], [1000, 330, 8], [560, 372, 10], [630, 430, 7]])
+        .map(([x, y, rr]) => `<circle cx="${x}" cy="${y}" r="${rr}" fill="none" stroke="${color}" stroke-width="${sw}"/>`)
+        .join("");
+      return layer(grid + plus + rings);
+    }
+
     case "brackets": {
       // Corner framing brackets around the illustration box.
       const x0 = dec.x0 ?? 590, y0 = dec.y0 ?? 96, x1 = dec.x1 ?? 986, y1 = dec.y1 ?? 416;
@@ -143,5 +161,6 @@ export const DECORATION_TYPES = [
   "accent-shapes",
   "accent-blob",
   "confetti",
+  "markers",
   "brackets",
 ];

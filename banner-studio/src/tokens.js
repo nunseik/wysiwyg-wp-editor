@@ -123,6 +123,16 @@ export const themes = {
     illustrationTint: ["#FFFFFF"],
     decoration: null,
   },
+  // Nutrition reference — fresh, light, sage-green
+  "fresh-green": {
+    label: "Fresh green",
+    background: { type: "organic", colors: ["#FCFDF9", "#E7F0D8"] },
+    tag: { bg: "#84B84E", fg: "#FFFFFF" },
+    titleColor: "#12314F",
+    wordmark: "dark",
+    illustrationTint: ["#5FA046"],
+    decoration: { type: "markers", color: "#8FBF5C" },
+  },
   // BCG 2025 Q3 reference look (reference.svg)
   "periwinkle": {
     label: "Periwinkle",
