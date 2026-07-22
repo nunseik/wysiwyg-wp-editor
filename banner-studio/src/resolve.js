@@ -90,16 +90,22 @@ function resolveFont() {
     brand = { ...brand, ...JSON.parse(readFileSync(join(ROOT, "brand.config.json"), "utf8")) };
   } catch { /* use defaults */ }
 
-  const files = (brand.titleFontFiles || []).filter((f) => existsSync(join(ROOT, f)));
+  // Each entry is either a path string (weight range 100–900) or an object
+  // { file, weight, style } so distinct weights (Bold 700, Black 900) render true.
+  const entryFile = (e) => (typeof e === "string" ? e : e.file);
+  const entries = (brand.titleFontFiles || []).filter((e) => existsSync(join(ROOT, entryFile(e))));
   const systemStack = "'Arial Black','Helvetica Neue',Arial,sans-serif";
-  if (!files.length) {
+  if (!entries.length) {
     return { fontFace: "", titleFont: `'${brand.titleFontFamily}', ${systemStack}` };
   }
-  const faces = files
-    .map((f) => {
+  const faces = entries
+    .map((e) => {
+      const f = entryFile(e);
       const ext = extname(f).toLowerCase();
       const fmt = ext === ".woff2" ? "woff2" : ext === ".woff" ? "woff" : ext === ".otf" ? "opentype" : "truetype";
-      return `@font-face{font-family:'${brand.titleFontFamily}';src:url(${dataUri(join(ROOT, f), FONT_MIME)}) format('${fmt}');font-weight:100 900;font-style:normal;font-display:block;}`;
+      const weight = typeof e === "object" && e.weight != null ? e.weight : "100 900";
+      const style = (typeof e === "object" && e.style) || "normal";
+      return `@font-face{font-family:'${brand.titleFontFamily}';src:url(${dataUri(join(ROOT, f), FONT_MIME)}) format('${fmt}');font-weight:${weight};font-style:${style};font-display:block;}`;
     })
     .join("\n");
   return { fontFace: faces, titleFont: `'${brand.titleFontFamily}', ${systemStack}` };

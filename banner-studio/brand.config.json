@@ -1,4 +1,7 @@
 {
   "titleFontFamily": "Source Sans Pro",
-  "titleFontFiles": ["assets/brand/font/source-sans-pro-900.woff2"]
+  "titleFontFiles": [
+    { "file": "assets/brand/font/source-sans-pro-700.woff2", "weight": 700 },
+    { "file": "assets/brand/font/source-sans-pro-900.woff2", "weight": 900 }
+  ]
 }
