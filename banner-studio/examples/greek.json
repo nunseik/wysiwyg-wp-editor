@@ -1,0 +1,8 @@
+{
+  "title": "Greek",
+  "theme": "language-paper",
+  "illustration": "greece",
+  "illustrationScale": 1.16,
+  "illustrationX": 724,
+  "decoration": { "type": "landmark", "landmark": "parthenon", "cx": 556, "cy": 252, "r": 214 }
+}

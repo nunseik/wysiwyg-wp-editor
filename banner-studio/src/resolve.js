@@ -18,6 +18,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 export const ROOT = join(__dirname, "..");
 const ASSETS = join(ROOT, "assets");
 const ILL_DIR = join(ASSETS, "illustrations");
+const LAND_DIR = join(ASSETS, "landmarks");
 const BRAND_DIR = join(ASSETS, "brand");
 
 const FONT_MIME = { ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".otf": "font/otf" };
@@ -84,6 +85,30 @@ function resolveIllustration(userConfig, baseDir) {
   return existsSync(full) ? stripSvgProlog(readFileSync(full, "utf8")) : "";
 }
 
+/**
+ * For a "landmark" decoration, inline the landmark silhouette from a config so
+ * decorations.js can draw it inside the roundel. Reads assets/landmarks/<key>.svg
+ * (or a path relative to the config dir), strips its <svg> wrapper + all fill
+ * attributes (so it inherits the tint), and returns the inner markup + viewBox.
+ */
+function resolveLandmark(dec, baseDir) {
+  if (!dec || dec.type !== "landmark" || dec.art != null) return dec;
+  const key = dec.landmark || "";
+  let p;
+  if (key.includes("/") || key.startsWith(".")) p = resolvePath(baseDir || ROOT, key);
+  else p = join(LAND_DIR, `${key}.svg`);
+  if (!existsSync(p)) return { ...dec, art: "" };
+  const raw = readFileSync(p, "utf8");
+  const vbMatch = raw.match(/viewBox="([^"]+)"/i);
+  const viewBox = vbMatch ? vbMatch[1].trim().split(/[\s,]+/).map(Number) : [0, 0, 1200, 1200];
+  // inner markup only, with all hard-coded fills removed so the tint applies
+  const inner = stripSvgProlog(raw)
+    .replace(/<svg[^>]*>/i, "")
+    .replace(/<\/svg>\s*$/i, "")
+    .replace(/\s(fill|stroke)="[^"]*"/gi, "");
+  return { ...dec, art: inner, viewBox };
+}
+
 function resolveFont() {
   let brand = { titleFontFamily: "CCBrand", titleFontFiles: [] };
   try {
@@ -120,7 +145,7 @@ export function resolveConfig(userConfig = {}, opts = {}) {
   const baseDir = opts.baseDir || ROOT;
   const theme = resolveTheme(userConfig);
   const bg = buildBackground(theme.background);
-  const decorationSvg = buildDecoration(theme.decoration);
+  const decorationSvg = buildDecoration(resolveLandmark(theme.decoration, baseDir));
   const font = resolveFont();
 
   const ccIcon = stripSvgProlog(readIfExists(join(BRAND_DIR, "cc-icon.svg")));

@@ -133,6 +133,20 @@ export const themes = {
     illustrationTint: ["#5FA046"],
     decoration: { type: "markers", color: "#8FBF5C" },
   },
+  // Language BCG look — warm cream paper, red tag, navy title, with a faint
+  // landmark roundel behind a flag-filled country map (Mandarin Chinese ref).
+  "language-paper": {
+    label: "Language / paper",
+    background: { type: "solid", colors: ["#FBF1E5"] },
+    // Tag colour is meant to echo the flag/map of the language (like the
+    // Mandarin banner's red tag ↔ red flag) — override per banner. Default is a
+    // calm Aegean blue that sits well on cream.
+    tag: { bg: "#155187", fg: "#FFFFFF" },
+    titleColor: palette.base.navy,
+    wordmark: "dark",
+    illustrationTint: ["#0D5EAF"],
+    decoration: { type: "landmark", landmark: "parthenon", color: "#CDB98F", disc: "#F1E7D3", strokeWidth: 11 },
+  },
   // BCG 2025 Q3 reference look (reference.svg)
   "periwinkle": {
     label: "Periwinkle",

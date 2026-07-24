@@ -135,6 +135,36 @@ export function buildDecoration(dec) {
       return layer(grid + plus + rings);
     }
 
+    case "landmark": {
+      // A big, faint disc behind the subject holding a tinted landmark
+      // silhouette (Mandarin-style: Great Wall / Parthenon roundel). The art
+      // (`dec.art`, inner SVG markup with fills already stripped) is inlined by
+      // resolve.js from assets/landmarks/. Clipped to the disc so it never
+      // spills. Sits behind the hero illustration on the decoration layer.
+      const cx = dec.cx ?? 545, cy = dec.cy ?? 250, r = dec.r ?? 214;
+      const disc = dec.disc || "#EFE7D7";              // faint roundel fill
+      const artColor = dec.artColor || color;          // silhouette tint
+      const vb = dec.viewBox || [0, 0, 1200, 1200];
+      const [vx, vy, vw, vh] = vb;
+      const size = dec.size ?? 372;                    // rendered art box (px)
+      const s = size / Math.max(vw, vh);
+      const ax = dec.artX ?? cx, ay = dec.artY ?? cy;  // where the art centres
+      const tx = ax - s * (vx + vw / 2), ty = ay - s * (vy + vh / 2);
+      const cid = "dec-landmark-clip";
+      // Optional stroke thickens the silhouette's line-work (the source art is
+      // fill-based line-art, so we outline it in the same colour). strokeWidth is
+      // in art-viewBox units, so it scales with `size`.
+      const sw = dec.strokeWidth ?? 0;
+      const strokeAttrs =
+        sw > 0 ? ` stroke="${artColor}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"` : "";
+      const inner = `
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="${disc}" opacity="${dec.discOpacity ?? 1}"/>
+        <clipPath id="${cid}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath>
+        <g clip-path="url(#${cid})"><g transform="translate(${tx} ${ty}) scale(${s})"
+           fill="${artColor}"${strokeAttrs} opacity="${dec.artOpacity ?? 1}">${dec.art || ""}</g></g>`;
+      return layer(inner);
+    }
+
     case "brackets": {
       // Corner framing brackets around the illustration box.
       const x0 = dec.x0 ?? 590, y0 = dec.y0 ?? 96, x1 = dec.x1 ?? 986, y1 = dec.y1 ?? 416;
@@ -162,5 +192,6 @@ export const DECORATION_TYPES = [
   "accent-blob",
   "confetti",
   "markers",
+  "landmark",
   "brackets",
 ];
