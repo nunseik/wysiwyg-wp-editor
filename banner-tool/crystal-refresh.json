@@ -1,0 +1,11 @@
+{
+  "prefix": "bcg-crystal",
+  "outputDir": "output",
+  "jobs": [
+    {
+      "slug": "derek",
+      "file": "raw/derek-padded.png",
+      "alt": "Crystal Programming by Derek Banas on YouTube"
+    }
+  ]
+}

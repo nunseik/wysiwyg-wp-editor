@@ -1,0 +1,8 @@
+{
+  "prefix": "bcg-elm",
+  "outputDir": "output",
+  "captureDefaults": { "viewport": { "width": 1280, "height": 820 }, "waitMs": 2500 },
+  "jobs": [
+    { "slug": "elmui", "url": "https://egghead.io/courses/declarative-uis-without-css-with-elm-ui-93bd", "alt": "Best Elm Styling and Layout Course (egghead.io)" }
+  ]
+}
