@@ -1,0 +1,10 @@
+{
+  "title": "Zig",
+  "illustration": "zig",
+  "illustrationScale": 0.85,
+  "background": { "type": "grid", "colors": ["#121212"], "line": "rgba(247,164,29,0.16)" },
+  "tag": { "text": "BEST COURSES", "bg": "#F7A41D", "fg": "#121212" },
+  "titleColor": "#FFFFFF",
+  "wordmark": "light",
+  "decoration": { "type": "accent-shapes", "color": "#F7A41D", "opacity": 0.35 }
+}

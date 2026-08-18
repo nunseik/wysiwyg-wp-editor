@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="currentColor">
+  <!-- Cloud security — original art. A shield outline (tone 1) holding a cloud
+       above a keyhole. The cloud carries class="tone-2" so duotone themes can
+       accent it (e.g. white shield + orange cloud for AWS guides). -->
+  <path fill="none" stroke="currentColor" stroke-width="10" stroke-linejoin="round"
+        d="M32 42 100 22 168 42V94c0 38-30 66-68 78-38-12-68-40-68-78Z"/>
+  <g class="tone-2">
+    <circle cx="92" cy="88" r="24"/>
+    <circle cx="126" cy="95" r="18"/>
+    <circle cx="72" cy="101" r="16"/>
+    <rect x="56" y="99" width="88" height="18" rx="9"/>
+  </g>
+  <circle cx="100" cy="138" r="11"/>
+  <path d="M95 144h10l4 16H91Z"/>
+</svg>

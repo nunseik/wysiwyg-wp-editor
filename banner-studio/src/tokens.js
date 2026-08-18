@@ -147,6 +147,17 @@ export const themes = {
     illustrationTint: ["#0D5EAF"],
     decoration: { type: "landmark", landmark: "parthenon", color: "#CDB98F", disc: "#F1E7D3", strokeWidth: 11 },
   },
+  // AI Governance look — dark navy with a faint teal dot field. Teal carries the
+  // trust/safety read for policy-and-ethics topics.
+  "navy-teal": {
+    label: "Navy / teal",
+    background: { type: "dots", colors: [palette.base.navy], dot: "rgba(104,229,198,0.16)", density: "med" },
+    tag: { bg: palette.teal[500], fg: "#FFFFFF" },
+    titleColor: "#FFFFFF",
+    wordmark: "light",
+    illustrationTint: ["#FFFFFF", palette.teal.accent],
+    decoration: null,
+  },
   // BCG 2025 Q3 reference look (reference.svg)
   "periwinkle": {
     label: "Periwinkle",

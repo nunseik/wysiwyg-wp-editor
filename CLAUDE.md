@@ -57,7 +57,7 @@ illustration + `class central` wordmark) over a themed background. 1024×512
   ad-hoc `node src/cli.js --title "Astronomy" --theme space-navy`.
 - **One template, two drivers:** `banner.html` renders from a resolved config;
   both the studio preview and the exporter render it, so preview == export.
-- 9 named themes (`src/tokens.js`), raster-free backgrounds/decorations, a
+- 12 named themes (`src/tokens.js`), raster-free backgrounds/decorations, a
   tint-ready illustration library (`assets/illustrations/`) with a per-banner
   custom-art override, and drop-in brand assets (`assets/brand/`: official CC
   logo/wordmark + vendored Source Sans Pro).

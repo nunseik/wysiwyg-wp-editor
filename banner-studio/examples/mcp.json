@@ -1,0 +1,8 @@
+{
+  "slug": "mcp",
+  "title": "MCP",
+  "theme": "navy-teal",
+  "illustration": "mcp",
+  "illustrationScale": 0.95,
+  "layout": { "titleSize": 150 }
+}

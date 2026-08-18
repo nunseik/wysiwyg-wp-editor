@@ -1,0 +1,7 @@
+{
+  "slug": "aws-security-cloud",
+  "title": "AWS Security",
+  "theme": "blueprint",
+  "illustration": "cloud-security",
+  "illustrationTint": ["#FFFFFF", "#FFB72F"]
+}

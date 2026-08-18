@@ -1,0 +1,9 @@
+{
+  "slug": "mcp-connector",
+  "title": "MCP",
+  "theme": "blueprint",
+  "illustration": "mcp-connector",
+  "illustrationScale": 0.95,
+  "illustrationTint": ["#FFFFFF", "#FFB72F"],
+  "layout": { "titleSize": 150 }
+}

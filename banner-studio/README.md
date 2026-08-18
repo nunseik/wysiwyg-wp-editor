@@ -88,6 +88,9 @@ illustration tint + decoration. Defined in `src/tokens.js`.
 | `sunrise-orange` | warm radial gradient, orange duotone art |
 | `mint-teal` | mint gradient, teal duotone art |
 | `blueprint` | deep-blue grid, orange tag, white art |
+| `fresh-green` | organic light bg, sage tag, navy title, green art + markers (Nutrition ref) |
+| `language-paper` | cream paper, flag-echo tag, navy title, landmark roundel (language guides) |
+| `navy-teal` | navy + faint teal dots, teal tag, white art w/ teal accents (AI Governance ref) |
 | `periwinkle` | lavender bg + periwinkle blob & tag, dark-ink title/art (BCG 2025 Q3 reference) |
 
 You can also pass an **inline theme object** as `"theme"`, or override any single
@@ -95,16 +98,20 @@ field (`background`, `tag`, `titleColor`, `decoration`, `illustrationTint`, `wor
 
 ## Backgrounds (`src/backgrounds.js`)
 Raster-free (CSS + SVG): `solid`, `linear-gradient`, `radial-gradient`, `dots`,
-`stars`, `stripes`, `grid`, `blob`, `paper`.
+`stars`, `stripes`, `grid`, `blob`, `clouds`, `organic`, `paper`.
 
 ## Decorations (`src/decorations.js`)
 `none`, `scatter-stars`, `halo-ring`, `dots`, `accent-shapes`, `accent-blob`,
-`brackets` — drawn behind the illustration.
+`confetti`, `markers`, `landmark`, `brackets` — drawn behind the illustration.
 
 ## Illustrations (`assets/illustrations/`)
-16 original, tint-ready topics + aliases (astronomy, physics, sociology,
-programming, mathematics, literature, biology, chemistry, business, psychology,
-art, music, languages, engineering, data-science, health, education).
+Tint-ready topics + aliases (astronomy, physics, sociology, programming,
+mathematics, literature, biology, chemistry, business, psychology, art, music,
+languages, engineering, data-science, health, nutrition, ai-governance,
+cloud-security, aws-security, mcp, education). Mostly original art; a few are
+vendored Noun Project icons, `aws-security` sets the official AWS mark inside the
+shared security shield, and `mcp` is the official Model Context Protocol mark
+(with `mcp-connector` as an original-art alternative).
 See `assets/illustrations/README.md` for how tinting works, how to add more, and
 the per-banner custom-art override.
 

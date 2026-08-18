@@ -1,0 +1,13 @@
+{
+  "slug": "mcp-clay",
+  "title": "MCP",
+  "illustration": "mcp",
+  "illustrationScale": 0.95,
+  "layout": { "titleSize": 150 },
+  "background": { "type": "linear-gradient", "colors": ["#FBF7F2", "#F2E4DA"], "angle": 165 },
+  "tag": { "text": "BEST COURSES", "bg": "#D97757", "fg": "#FFFFFF" },
+  "titleColor": "#241C16",
+  "illustrationTint": ["#C4603C"],
+  "wordmark": "dark",
+  "decoration": { "type": "accent-blob", "color": "#D97757", "opacity": 0.12 }
+}

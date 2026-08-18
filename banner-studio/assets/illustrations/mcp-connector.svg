@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+  <!-- MCP (connector) — original art. A central hub (the model) wired to one
+       client on the left and three context sources on the right: the "one
+       protocol, many tools" read. The spark inside the hub carries
+       class="tone-2" so duotone themes can accent it. -->
+  <path d="M66 100H30"/>
+  <path d="M134 92 160 58"/>
+  <path d="M134 100H172"/>
+  <path d="M134 108 160 142"/>
+  <g stroke="none" fill="currentColor">
+    <circle cx="30" cy="100" r="13"/>
+    <circle cx="160" cy="58" r="13"/>
+    <circle cx="172" cy="100" r="13"/>
+    <circle cx="160" cy="142" r="13"/>
+  </g>
+  <rect x="66" y="66" width="68" height="68" rx="17"/>
+  <path class="tone-2" stroke="none" fill="currentColor"
+        d="M100 78c2.8 14 5.2 16.4 19.2 19.2-14 2.8-16.4 5.2-19.2 19.2-2.8-14-5.2-16.4-19.2-19.2 14-2.8 16.4-5.2 19.2-19.2Z"/>
+</svg>

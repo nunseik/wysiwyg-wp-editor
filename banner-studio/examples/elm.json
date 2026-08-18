@@ -1,0 +1,11 @@
+{
+  "title": "Elm",
+  "illustration": "elm",
+  "illustrationScale": 1.05,
+  "background": { "type": "linear-gradient", "colors": ["#FFFFFF", "#EAF3F7"], "angle": 165 },
+  "tag": { "text": "BEST COURSES", "bg": "#5A6378", "fg": "#FFFFFF" },
+  "titleColor": "#5A6378",
+  "layout": { "titleSize": 150 },
+  "wordmark": "dark",
+  "decoration": { "type": "accent-shapes", "color": "#CFE3EC" }
+}

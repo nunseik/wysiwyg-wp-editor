@@ -1,0 +1,11 @@
+{
+  "title": "Vue.js",
+  "illustration": "vue",
+  "illustrationScale": 1.0,
+  "layout": { "titleSize": 140 },
+  "background": { "type": "linear-gradient", "colors": ["#FFFFFF", "#E6F6EE"], "angle": 165 },
+  "tag": { "text": "BEST COURSES", "bg": "#41B883", "fg": "#FFFFFF" },
+  "titleColor": "#34495E",
+  "wordmark": "dark",
+  "decoration": { "type": "accent-blob", "color": "#41B883", "opacity": 0.12 }
+}

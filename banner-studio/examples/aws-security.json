@@ -1,0 +1,6 @@
+{
+  "title": "AWS Security",
+  "theme": "blueprint",
+  "illustration": "aws-security",
+  "illustrationTint": ["#FFFFFF", "#FF6200"]
+}
